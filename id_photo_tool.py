@@ -22,6 +22,15 @@ from PIL import Image, ImageTk, ImageDraw
 import logging
 from datetime import datetime
 
+# 尝试导入rembg用于AI人像抠图
+try:
+    from rembg import remove
+    REMBG_AVAILABLE = True
+    logger.info("rembg库加载成功，将使用AI人像抠图")
+except ImportError:
+    REMBG_AVAILABLE = False
+    logger.warning("rembg库未安装，将使用传统分割方法。建议安装: pip install rembg")
+
 # =============================================================================
 # 配置与常量定义
 # =============================================================================
@@ -383,6 +392,15 @@ class ImageProcessor:
             背景替换后的PIL Image对象
         """
         try:
+            if REMBG_AVAILABLE:
+                logger.info("使用rembg AI人像抠图...")
+                result_image = self._rembg_segmentation(image, target_color)
+                if result_image is not None:
+                    logger.info(f"rembg背景替换完成，目标颜色: {target_color}")
+                    return result_image
+                else:
+                    logger.warning("rembg处理失败，尝试使用现有alpha通道或传统分割方法")
+            
             alpha_mask = self._get_alpha_mask_from_image(image)
             
             if image.mode == 'RGBA':
@@ -417,6 +435,213 @@ class ImageProcessor:
         except Exception as e:
             logger.error(f"背景替换失败: {str(e)}")
             return image
+    
+    def _rembg_segmentation(self, image, target_color):
+        """
+        使用rembg进行AI人像抠图
+        
+        参数:
+            image: PIL Image对象
+            target_color: 目标背景色 (R, G, B)
+            
+        返回:
+            背景替换后的PIL Image对象，失败返回None
+        """
+        try:
+            if image.mode == 'RGBA':
+                input_image = image
+            elif image.mode == 'RGB':
+                input_image = image
+            else:
+                input_image = image.convert('RGB')
+            
+            logger.info(f"调用rembg进行人像分割，图像模式: {input_image.mode}")
+            
+            result_rgba = remove(input_image)
+            
+            if result_rgba.mode != 'RGBA':
+                logger.warning(f"rembg返回非RGBA图像: {result_rgba.mode}，尝试转换")
+                if result_rgba.mode == 'RGB':
+                    result_rgba = result_rgba.convert('RGBA')
+                else:
+                    logger.error("无法处理rembg返回的图像格式")
+                    return None
+            
+            alpha = np.array(result_rgba.split()[-1])
+            alpha_mask = alpha.astype(np.float32) / 255.0
+            
+            fg_ratio = np.mean(alpha_mask > 0.1)
+            bg_ratio = np.mean(alpha_mask < 0.5)
+            
+            logger.info(f"rembg分割结果: 前景比例={fg_ratio:.2%}, 背景比例={bg_ratio:.2%}")
+            
+            if bg_ratio < 0.01:
+                logger.warning("rembg分割结果中背景比例过低，可能检测失败")
+                return None
+            
+            result_rgb = result_rgba.convert('RGB')
+            img_array = np.array(result_rgb)
+            
+            result = self._apply_rembg_alpha(img_array, alpha_mask, target_color)
+            
+            result_image = Image.fromarray(result)
+            
+            logger.info("rembg人像抠图完成")
+            return result_image
+            
+        except Exception as e:
+            logger.error(f"rembg人像分割失败: {str(e)}")
+            import traceback
+            traceback.print_exc()
+            return None
+    
+    def _apply_rembg_alpha(self, img_array, alpha_mask, target_color):
+        """
+        使用rembg生成的alpha掩码替换背景，并确保边缘平滑
+        
+        参数:
+            img_array: RGB图像数组
+            alpha_mask: alpha掩码 (0-1浮点数)
+            target_color: 目标背景色
+            
+        返回:
+            处理后的图像数组
+        """
+        try:
+            alpha_mask = self._smooth_rembg_alpha(alpha_mask)
+            
+            background = np.full(img_array.shape, target_color, dtype=np.uint8)
+            
+            mask_3d = np.stack([alpha_mask] * 3, axis=-1)
+            result = img_array.astype(np.float32) * mask_3d + \
+                     background.astype(np.float32) * (1 - mask_3d)
+            result = result.astype(np.uint8)
+            
+            result = self._refine_rembg_edges(result, img_array, alpha_mask, target_color)
+            
+            logger.info("应用rembg alpha掩码完成")
+            return result
+            
+        except Exception as e:
+            logger.error(f"应用rembg alpha掩码失败: {str(e)}")
+            return img_array
+    
+    def _smooth_rembg_alpha(self, alpha_mask):
+        """
+        平滑rembg生成的alpha掩码，消除锯齿和硬边缘
+        
+        参数:
+            alpha_mask: 原始alpha掩码
+            
+        返回:
+            平滑后的alpha掩码
+        """
+        try:
+            alpha_mask = alpha_mask.astype(np.float32)
+            
+            alpha_mask = np.clip(alpha_mask, 0.0, 1.0)
+            
+            edge_region = (alpha_mask > 0.02) & (alpha_mask < 0.98)
+            
+            if np.any(edge_region):
+                blurred_3 = cv2.GaussianBlur(alpha_mask, (3, 3), 0)
+                blurred_5 = cv2.GaussianBlur(alpha_mask, (5, 5), 0)
+                
+                hard_edge = (alpha_mask == 0.0) | (alpha_mask == 1.0)
+                transition = ~hard_edge
+                
+                if np.any(transition):
+                    alpha_mask = np.where(transition, blurred_5, alpha_mask)
+                
+                edge_3px = (alpha_mask > 0.05) & (alpha_mask < 0.95)
+                if np.any(edge_3px):
+                    alpha_mask = np.where(edge_3px, blurred_3, alpha_mask)
+            
+            contours, _ = cv2.findContours(
+                (alpha_mask > 0.5).astype(np.uint8),
+                cv2.RETR_EXTERNAL,
+                cv2.CHAIN_APPROX_SIMPLE
+            )
+            
+            if contours:
+                boundary_mask = np.zeros(alpha_mask.shape, np.float32)
+                cv2.drawContours(boundary_mask, contours, -1, 1, thickness=8)
+                
+                boundary_region = boundary_mask > 0.5
+                if np.any(boundary_region):
+                    blurred_boundary = cv2.GaussianBlur(alpha_mask, (7, 7), 0)
+                    alpha_mask = np.where(boundary_region, blurred_boundary, alpha_mask)
+            
+            alpha_mask = np.clip(alpha_mask, 0.0, 1.0)
+            
+            return alpha_mask
+            
+        except Exception as e:
+            logger.error(f"平滑rembg alpha掩码失败: {str(e)}")
+            return alpha_mask
+    
+    def _refine_rembg_edges(self, result, original, alpha_mask, target_color):
+        """
+        优化rembg处理后的边缘，消除颜色残留和锯齿
+        
+        参数:
+            result: 当前结果图像
+            original: 原始图像
+            alpha_mask: alpha掩码
+            target_color: 目标背景色
+            
+        返回:
+            优化后的图像
+        """
+        try:
+            edge_region = (alpha_mask > 0.03) & (alpha_mask < 0.97)
+            
+            if not np.any(edge_region):
+                return result
+            
+            original_float = original.astype(np.float32)
+            result_float = result.astype(np.float32)
+            target_float = np.array(target_color, dtype=np.float32)
+            
+            for i in range(3):
+                color_diff = np.abs(original_float[:, :, i] - target_float[i])
+                
+                adjustment = 1.0 - (color_diff / 255.0) * 0.4
+                
+                edge_float = edge_region.astype(np.float32)
+                new_alpha = alpha_mask * (1.0 - edge_float * adjustment * 0.15)
+                
+                result_float[:, :, i] = (
+                    original_float[:, :, i] * new_alpha +
+                    target_float[i] * (1.0 - new_alpha)
+                )
+            
+            result_float = np.clip(result_float, 0, 255)
+            result = result_float.astype(np.uint8)
+            
+            kernel_3 = np.ones((3, 3), np.float32) / 9.0
+            kernel_5 = np.ones((5, 5), np.float32) / 25.0
+            
+            edge_3d = np.stack([edge_region.astype(np.float32)] * 3, axis=-1)
+            
+            strong_edge = (alpha_mask > 0.1) & (alpha_mask < 0.9)
+            strong_edge_3d = np.stack([strong_edge.astype(np.float32)] * 3, axis=-1)
+            
+            for i in range(3):
+                blurred_3 = cv2.filter2D(result[:, :, i].astype(np.float32), -1, kernel_3)
+                blurred_5 = cv2.filter2D(result[:, :, i].astype(np.float32), -1, kernel_5)
+                
+                result[:, :, i] = (
+                    result[:, :, i].astype(np.float32) * (1 - edge_3d[:, :, i] * 0.2) +
+                    blurred_3 * edge_3d[:, :, i] * 0.15 +
+                    blurred_5 * strong_edge_3d[:, :, i] * 0.1
+                ).astype(np.uint8)
+            
+            return result
+            
+        except Exception as e:
+            logger.error(f"优化rembg边缘失败: {str(e)}")
+            return result
     
     def _apply_alpha_mask(self, img_array, alpha_mask, target_color):
         """
