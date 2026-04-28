@@ -960,3 +960,383 @@
 2026-04-28 10:45:51 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (67, 142, 219)
 2026-04-28 10:45:51 - IDPhotoTool - INFO - 背景替换完成！已替换为蓝色背景
 2026-04-28 10:45:51 - IDPhotoTool - INFO - 背景替换完成: 蓝色
+2026-04-28 10:52:50 - IDPhotoTool - INFO - 应用程序正常退出
+2026-04-28 10:57:35 - IDPhotoTool - INFO - 人脸检测器加载成功: D:\anaconda3\lib\site-packages\cv2\data\haarcascade_frontalface_default.xml
+2026-04-28 10:57:35 - IDPhotoTool - INFO - 人脸检测器加载成功: D:\anaconda3\lib\site-packages\cv2\data\haarcascade_frontalface_default.xml
+2026-04-28 10:59:04 - IDPhotoTool - INFO - 人脸检测器加载成功: D:\anaconda3\lib\site-packages\cv2\data\haarcascade_frontalface_default.xml
+2026-04-28 10:59:04 - IDPhotoTool - INFO - GUI界面初始化完成
+2026-04-28 10:59:04 - IDPhotoTool - INFO - 应用程序启动成功
+2026-04-28 10:59:10 - IDPhotoTool - INFO - 正在加载图像...
+2026-04-28 10:59:10 - IDPhotoTool - INFO - 成功加载图像: C:/Users/86178/Desktop/证件照.webp, 尺寸: (470, 705), 模式: RGB
+2026-04-28 10:59:10 - IDPhotoTool - INFO - 正在检测人脸...
+2026-04-28 10:59:10 - IDPhotoTool - INFO - 检测到人脸: x=84, y=147, w=298, h=298
+2026-04-28 10:59:10 - IDPhotoTool - INFO - 检测到人脸: 位置(84,147)，大小(298×298)
+2026-04-28 10:59:10 - IDPhotoTool - INFO - 成功加载图像: 证件照.webp
+2026-04-28 10:59:10 - IDPhotoTool - INFO - 用户打开图像: C:/Users/86178/Desktop/证件照.webp
+2026-04-28 10:59:11 - IDPhotoTool - INFO - 正在执行裁剪...
+2026-04-28 10:59:11 - IDPhotoTool - INFO - 自动裁剪区域: left=0, upper=0, right=470, lower=658
+2026-04-28 10:59:11 - IDPhotoTool - INFO - 图像已调整大小至: (413, 579)
+2026-04-28 10:59:11 - IDPhotoTool - INFO - 图像裁剪完成，尺寸: (413, 579)
+2026-04-28 10:59:11 - IDPhotoTool - INFO - 裁剪完成！新尺寸: 413 × 579 像素
+2026-04-28 10:59:11 - IDPhotoTool - INFO - 裁剪完成: 目标尺寸 413×579
+2026-04-28 10:59:13 - IDPhotoTool - INFO - 正在替换背景为蓝色...
+2026-04-28 10:59:13 - IDPhotoTool - INFO - 检测到人脸: x=72, y=131, w=261, h=261
+2026-04-28 10:59:13 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (72, 131, 261, 261)
+2026-04-28 10:59:13 - IDPhotoTool - INFO - 边缘颜色统计: 均值=[201  76  87], 标准差均值=75.4
+2026-04-28 10:59:13 - IDPhotoTool - INFO - 边缘颜色不均匀，无法通过颜色阈值检测背景
+2026-04-28 10:59:13 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 10:59:13 - IDPhotoTool - INFO - 颜色阈值分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 10:59:13 - IDPhotoTool - INFO - 颜色阈值分割效果不佳，尝试GrabCut
+2026-04-28 10:59:13 - IDPhotoTool - INFO - GrabCut使用人脸定义初始矩形: (0, 0, 413, 579)
+2026-04-28 10:59:13 - IDPhotoTool - ERROR - 改进的GrabCut失败: OpenCV(4.13.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\grabcut.cpp:386: error: (-215:Assertion failed) !bgdSamples.empty() && !fgdSamples.empty() in function 'initGMMs'
+
+2026-04-28 10:59:13 - IDPhotoTool - INFO - GrabCut分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 10:59:13 - IDPhotoTool - WARNING - 所有分割方法效果不佳，使用保守的中心区域分割
+2026-04-28 10:59:13 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 10:59:13 - IDPhotoTool - INFO - 智能分割完成
+2026-04-28 10:59:13 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (67, 142, 219)
+2026-04-28 10:59:13 - IDPhotoTool - INFO - 背景替换完成！已替换为蓝色背景
+2026-04-28 10:59:13 - IDPhotoTool - INFO - 背景替换完成: 蓝色
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 正在替换背景为蓝色...
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 检测到人脸: x=72, y=131, w=261, h=261
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (72, 131, 261, 261)
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 边缘颜色统计: 均值=[201  76  87], 标准差均值=75.4
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 边缘颜色不均匀，无法通过颜色阈值检测背景
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 颜色阈值分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 颜色阈值分割效果不佳，尝试GrabCut
+2026-04-28 10:59:15 - IDPhotoTool - INFO - GrabCut使用人脸定义初始矩形: (0, 0, 413, 579)
+2026-04-28 10:59:15 - IDPhotoTool - ERROR - 改进的GrabCut失败: OpenCV(4.13.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\grabcut.cpp:386: error: (-215:Assertion failed) !bgdSamples.empty() && !fgdSamples.empty() in function 'initGMMs'
+
+2026-04-28 10:59:15 - IDPhotoTool - INFO - GrabCut分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 10:59:15 - IDPhotoTool - WARNING - 所有分割方法效果不佳，使用保守的中心区域分割
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 智能分割完成
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (67, 142, 219)
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 背景替换完成！已替换为蓝色背景
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 背景替换完成: 蓝色
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 正在替换背景为蓝色...
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 检测到人脸: x=72, y=131, w=261, h=261
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (72, 131, 261, 261)
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 边缘颜色统计: 均值=[201  76  87], 标准差均值=75.4
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 边缘颜色不均匀，无法通过颜色阈值检测背景
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 颜色阈值分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 颜色阈值分割效果不佳，尝试GrabCut
+2026-04-28 10:59:15 - IDPhotoTool - INFO - GrabCut使用人脸定义初始矩形: (0, 0, 413, 579)
+2026-04-28 10:59:15 - IDPhotoTool - ERROR - 改进的GrabCut失败: OpenCV(4.13.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\grabcut.cpp:386: error: (-215:Assertion failed) !bgdSamples.empty() && !fgdSamples.empty() in function 'initGMMs'
+
+2026-04-28 10:59:15 - IDPhotoTool - INFO - GrabCut分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 10:59:15 - IDPhotoTool - WARNING - 所有分割方法效果不佳，使用保守的中心区域分割
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 智能分割完成
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (67, 142, 219)
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 背景替换完成！已替换为蓝色背景
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 背景替换完成: 蓝色
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 正在替换背景为蓝色...
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 检测到人脸: x=72, y=131, w=261, h=261
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (72, 131, 261, 261)
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 边缘颜色统计: 均值=[201  76  87], 标准差均值=75.4
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 边缘颜色不均匀，无法通过颜色阈值检测背景
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 颜色阈值分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 颜色阈值分割效果不佳，尝试GrabCut
+2026-04-28 10:59:15 - IDPhotoTool - INFO - GrabCut使用人脸定义初始矩形: (0, 0, 413, 579)
+2026-04-28 10:59:15 - IDPhotoTool - ERROR - 改进的GrabCut失败: OpenCV(4.13.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\grabcut.cpp:386: error: (-215:Assertion failed) !bgdSamples.empty() && !fgdSamples.empty() in function 'initGMMs'
+
+2026-04-28 10:59:15 - IDPhotoTool - INFO - GrabCut分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 10:59:15 - IDPhotoTool - WARNING - 所有分割方法效果不佳，使用保守的中心区域分割
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 智能分割完成
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (67, 142, 219)
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 背景替换完成！已替换为蓝色背景
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 背景替换完成: 蓝色
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 正在替换背景为蓝色...
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 检测到人脸: x=72, y=131, w=261, h=261
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (72, 131, 261, 261)
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 边缘颜色统计: 均值=[201  76  87], 标准差均值=75.4
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 边缘颜色不均匀，无法通过颜色阈值检测背景
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 颜色阈值分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 颜色阈值分割效果不佳，尝试GrabCut
+2026-04-28 10:59:15 - IDPhotoTool - INFO - GrabCut使用人脸定义初始矩形: (0, 0, 413, 579)
+2026-04-28 10:59:15 - IDPhotoTool - ERROR - 改进的GrabCut失败: OpenCV(4.13.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\grabcut.cpp:386: error: (-215:Assertion failed) !bgdSamples.empty() && !fgdSamples.empty() in function 'initGMMs'
+
+2026-04-28 10:59:15 - IDPhotoTool - INFO - GrabCut分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 10:59:15 - IDPhotoTool - WARNING - 所有分割方法效果不佳，使用保守的中心区域分割
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 智能分割完成
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (67, 142, 219)
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 背景替换完成！已替换为蓝色背景
+2026-04-28 10:59:15 - IDPhotoTool - INFO - 背景替换完成: 蓝色
+2026-04-28 10:59:18 - IDPhotoTool - INFO - 正在替换背景为蓝色...
+2026-04-28 10:59:18 - IDPhotoTool - INFO - 检测到人脸: x=72, y=131, w=261, h=261
+2026-04-28 10:59:18 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (72, 131, 261, 261)
+2026-04-28 10:59:18 - IDPhotoTool - INFO - 边缘颜色统计: 均值=[201  76  87], 标准差均值=75.4
+2026-04-28 10:59:18 - IDPhotoTool - INFO - 边缘颜色不均匀，无法通过颜色阈值检测背景
+2026-04-28 10:59:18 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 10:59:18 - IDPhotoTool - INFO - 颜色阈值分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 10:59:18 - IDPhotoTool - INFO - 颜色阈值分割效果不佳，尝试GrabCut
+2026-04-28 10:59:18 - IDPhotoTool - INFO - GrabCut使用人脸定义初始矩形: (0, 0, 413, 579)
+2026-04-28 10:59:18 - IDPhotoTool - ERROR - 改进的GrabCut失败: OpenCV(4.13.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\grabcut.cpp:386: error: (-215:Assertion failed) !bgdSamples.empty() && !fgdSamples.empty() in function 'initGMMs'
+
+2026-04-28 10:59:18 - IDPhotoTool - INFO - GrabCut分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 10:59:18 - IDPhotoTool - WARNING - 所有分割方法效果不佳，使用保守的中心区域分割
+2026-04-28 10:59:18 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 10:59:18 - IDPhotoTool - INFO - 智能分割完成
+2026-04-28 10:59:18 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (67, 142, 219)
+2026-04-28 10:59:18 - IDPhotoTool - INFO - 背景替换完成！已替换为蓝色背景
+2026-04-28 10:59:18 - IDPhotoTool - INFO - 背景替换完成: 蓝色
+2026-04-28 10:59:18 - IDPhotoTool - INFO - 正在替换背景为蓝色...
+2026-04-28 10:59:18 - IDPhotoTool - INFO - 检测到人脸: x=72, y=131, w=261, h=261
+2026-04-28 10:59:18 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (72, 131, 261, 261)
+2026-04-28 10:59:18 - IDPhotoTool - INFO - 边缘颜色统计: 均值=[201  76  87], 标准差均值=75.4
+2026-04-28 10:59:18 - IDPhotoTool - INFO - 边缘颜色不均匀，无法通过颜色阈值检测背景
+2026-04-28 10:59:18 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 10:59:18 - IDPhotoTool - INFO - 颜色阈值分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 10:59:18 - IDPhotoTool - INFO - 颜色阈值分割效果不佳，尝试GrabCut
+2026-04-28 10:59:18 - IDPhotoTool - INFO - GrabCut使用人脸定义初始矩形: (0, 0, 413, 579)
+2026-04-28 10:59:18 - IDPhotoTool - ERROR - 改进的GrabCut失败: OpenCV(4.13.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\grabcut.cpp:386: error: (-215:Assertion failed) !bgdSamples.empty() && !fgdSamples.empty() in function 'initGMMs'
+
+2026-04-28 10:59:18 - IDPhotoTool - INFO - GrabCut分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 10:59:18 - IDPhotoTool - WARNING - 所有分割方法效果不佳，使用保守的中心区域分割
+2026-04-28 10:59:18 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 10:59:18 - IDPhotoTool - INFO - 智能分割完成
+2026-04-28 10:59:18 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (67, 142, 219)
+2026-04-28 10:59:18 - IDPhotoTool - INFO - 背景替换完成！已替换为蓝色背景
+2026-04-28 10:59:18 - IDPhotoTool - INFO - 背景替换完成: 蓝色
+2026-04-28 10:59:26 - IDPhotoTool - INFO - 正在替换背景为白色...
+2026-04-28 10:59:26 - IDPhotoTool - INFO - 检测到人脸: x=72, y=131, w=261, h=261
+2026-04-28 10:59:26 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (72, 131, 261, 261)
+2026-04-28 10:59:26 - IDPhotoTool - INFO - 边缘颜色统计: 均值=[201  76  87], 标准差均值=75.4
+2026-04-28 10:59:26 - IDPhotoTool - INFO - 边缘颜色不均匀，无法通过颜色阈值检测背景
+2026-04-28 10:59:26 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 10:59:26 - IDPhotoTool - INFO - 颜色阈值分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 10:59:26 - IDPhotoTool - INFO - 颜色阈值分割效果不佳，尝试GrabCut
+2026-04-28 10:59:26 - IDPhotoTool - INFO - GrabCut使用人脸定义初始矩形: (0, 0, 413, 579)
+2026-04-28 10:59:26 - IDPhotoTool - ERROR - 改进的GrabCut失败: OpenCV(4.13.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\grabcut.cpp:386: error: (-215:Assertion failed) !bgdSamples.empty() && !fgdSamples.empty() in function 'initGMMs'
+
+2026-04-28 10:59:26 - IDPhotoTool - INFO - GrabCut分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 10:59:26 - IDPhotoTool - WARNING - 所有分割方法效果不佳，使用保守的中心区域分割
+2026-04-28 10:59:26 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 10:59:26 - IDPhotoTool - INFO - 智能分割完成
+2026-04-28 10:59:26 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (255, 255, 255)
+2026-04-28 10:59:26 - IDPhotoTool - INFO - 背景替换完成！已替换为白色背景
+2026-04-28 10:59:26 - IDPhotoTool - INFO - 背景替换完成: 白色
+2026-04-28 10:59:26 - IDPhotoTool - INFO - 正在替换背景为白色...
+2026-04-28 10:59:26 - IDPhotoTool - INFO - 检测到人脸: x=72, y=131, w=261, h=261
+2026-04-28 10:59:26 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (72, 131, 261, 261)
+2026-04-28 10:59:26 - IDPhotoTool - INFO - 边缘颜色统计: 均值=[201  76  87], 标准差均值=75.4
+2026-04-28 10:59:26 - IDPhotoTool - INFO - 边缘颜色不均匀，无法通过颜色阈值检测背景
+2026-04-28 10:59:26 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 10:59:26 - IDPhotoTool - INFO - 颜色阈值分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 10:59:26 - IDPhotoTool - INFO - 颜色阈值分割效果不佳，尝试GrabCut
+2026-04-28 10:59:26 - IDPhotoTool - INFO - GrabCut使用人脸定义初始矩形: (0, 0, 413, 579)
+2026-04-28 10:59:26 - IDPhotoTool - ERROR - 改进的GrabCut失败: OpenCV(4.13.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\grabcut.cpp:386: error: (-215:Assertion failed) !bgdSamples.empty() && !fgdSamples.empty() in function 'initGMMs'
+
+2026-04-28 10:59:26 - IDPhotoTool - INFO - GrabCut分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 10:59:26 - IDPhotoTool - WARNING - 所有分割方法效果不佳，使用保守的中心区域分割
+2026-04-28 10:59:26 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 10:59:27 - IDPhotoTool - INFO - 智能分割完成
+2026-04-28 10:59:27 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (255, 255, 255)
+2026-04-28 10:59:27 - IDPhotoTool - INFO - 背景替换完成！已替换为白色背景
+2026-04-28 10:59:27 - IDPhotoTool - INFO - 背景替换完成: 白色
+2026-04-28 10:59:27 - IDPhotoTool - INFO - 正在替换背景为白色...
+2026-04-28 10:59:27 - IDPhotoTool - INFO - 检测到人脸: x=72, y=131, w=261, h=261
+2026-04-28 10:59:27 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (72, 131, 261, 261)
+2026-04-28 10:59:27 - IDPhotoTool - INFO - 边缘颜色统计: 均值=[201  76  87], 标准差均值=75.4
+2026-04-28 10:59:27 - IDPhotoTool - INFO - 边缘颜色不均匀，无法通过颜色阈值检测背景
+2026-04-28 10:59:27 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 10:59:27 - IDPhotoTool - INFO - 颜色阈值分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 10:59:27 - IDPhotoTool - INFO - 颜色阈值分割效果不佳，尝试GrabCut
+2026-04-28 10:59:27 - IDPhotoTool - INFO - GrabCut使用人脸定义初始矩形: (0, 0, 413, 579)
+2026-04-28 10:59:27 - IDPhotoTool - ERROR - 改进的GrabCut失败: OpenCV(4.13.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\grabcut.cpp:386: error: (-215:Assertion failed) !bgdSamples.empty() && !fgdSamples.empty() in function 'initGMMs'
+
+2026-04-28 10:59:27 - IDPhotoTool - INFO - GrabCut分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 10:59:27 - IDPhotoTool - WARNING - 所有分割方法效果不佳，使用保守的中心区域分割
+2026-04-28 10:59:27 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 10:59:27 - IDPhotoTool - INFO - 智能分割完成
+2026-04-28 10:59:27 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (255, 255, 255)
+2026-04-28 10:59:27 - IDPhotoTool - INFO - 背景替换完成！已替换为白色背景
+2026-04-28 10:59:27 - IDPhotoTool - INFO - 背景替换完成: 白色
+2026-04-28 10:59:27 - IDPhotoTool - INFO - 正在替换背景为白色...
+2026-04-28 10:59:27 - IDPhotoTool - INFO - 检测到人脸: x=72, y=131, w=261, h=261
+2026-04-28 10:59:27 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (72, 131, 261, 261)
+2026-04-28 10:59:27 - IDPhotoTool - INFO - 边缘颜色统计: 均值=[201  76  87], 标准差均值=75.4
+2026-04-28 10:59:27 - IDPhotoTool - INFO - 边缘颜色不均匀，无法通过颜色阈值检测背景
+2026-04-28 10:59:27 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 10:59:27 - IDPhotoTool - INFO - 颜色阈值分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 10:59:27 - IDPhotoTool - INFO - 颜色阈值分割效果不佳，尝试GrabCut
+2026-04-28 10:59:27 - IDPhotoTool - INFO - GrabCut使用人脸定义初始矩形: (0, 0, 413, 579)
+2026-04-28 10:59:27 - IDPhotoTool - ERROR - 改进的GrabCut失败: OpenCV(4.13.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\grabcut.cpp:386: error: (-215:Assertion failed) !bgdSamples.empty() && !fgdSamples.empty() in function 'initGMMs'
+
+2026-04-28 10:59:27 - IDPhotoTool - INFO - GrabCut分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 10:59:27 - IDPhotoTool - WARNING - 所有分割方法效果不佳，使用保守的中心区域分割
+2026-04-28 10:59:27 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 10:59:27 - IDPhotoTool - INFO - 智能分割完成
+2026-04-28 10:59:27 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (255, 255, 255)
+2026-04-28 10:59:27 - IDPhotoTool - INFO - 背景替换完成！已替换为白色背景
+2026-04-28 10:59:27 - IDPhotoTool - INFO - 背景替换完成: 白色
+2026-04-28 10:59:27 - IDPhotoTool - INFO - 正在替换背景为白色...
+2026-04-28 10:59:27 - IDPhotoTool - INFO - 检测到人脸: x=72, y=131, w=261, h=261
+2026-04-28 10:59:27 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (72, 131, 261, 261)
+2026-04-28 10:59:27 - IDPhotoTool - INFO - 边缘颜色统计: 均值=[201  76  87], 标准差均值=75.4
+2026-04-28 10:59:27 - IDPhotoTool - INFO - 边缘颜色不均匀，无法通过颜色阈值检测背景
+2026-04-28 10:59:27 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 10:59:27 - IDPhotoTool - INFO - 颜色阈值分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 10:59:27 - IDPhotoTool - INFO - 颜色阈值分割效果不佳，尝试GrabCut
+2026-04-28 10:59:27 - IDPhotoTool - INFO - GrabCut使用人脸定义初始矩形: (0, 0, 413, 579)
+2026-04-28 10:59:27 - IDPhotoTool - ERROR - 改进的GrabCut失败: OpenCV(4.13.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\grabcut.cpp:386: error: (-215:Assertion failed) !bgdSamples.empty() && !fgdSamples.empty() in function 'initGMMs'
+
+2026-04-28 10:59:27 - IDPhotoTool - INFO - GrabCut分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 10:59:27 - IDPhotoTool - WARNING - 所有分割方法效果不佳，使用保守的中心区域分割
+2026-04-28 10:59:27 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 10:59:27 - IDPhotoTool - INFO - 智能分割完成
+2026-04-28 10:59:27 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (255, 255, 255)
+2026-04-28 10:59:27 - IDPhotoTool - INFO - 背景替换完成！已替换为白色背景
+2026-04-28 10:59:27 - IDPhotoTool - INFO - 背景替换完成: 白色
+2026-04-28 10:59:29 - IDPhotoTool - INFO - 正在替换背景为红色...
+2026-04-28 10:59:29 - IDPhotoTool - INFO - 检测到人脸: x=72, y=131, w=261, h=261
+2026-04-28 10:59:29 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (72, 131, 261, 261)
+2026-04-28 10:59:29 - IDPhotoTool - INFO - 边缘颜色统计: 均值=[201  76  87], 标准差均值=75.4
+2026-04-28 10:59:29 - IDPhotoTool - INFO - 边缘颜色不均匀，无法通过颜色阈值检测背景
+2026-04-28 10:59:29 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 10:59:29 - IDPhotoTool - INFO - 颜色阈值分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 10:59:29 - IDPhotoTool - INFO - 颜色阈值分割效果不佳，尝试GrabCut
+2026-04-28 10:59:29 - IDPhotoTool - INFO - GrabCut使用人脸定义初始矩形: (0, 0, 413, 579)
+2026-04-28 10:59:29 - IDPhotoTool - ERROR - 改进的GrabCut失败: OpenCV(4.13.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\grabcut.cpp:386: error: (-215:Assertion failed) !bgdSamples.empty() && !fgdSamples.empty() in function 'initGMMs'
+
+2026-04-28 10:59:29 - IDPhotoTool - INFO - GrabCut分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 10:59:29 - IDPhotoTool - WARNING - 所有分割方法效果不佳，使用保守的中心区域分割
+2026-04-28 10:59:29 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 10:59:29 - IDPhotoTool - INFO - 智能分割完成
+2026-04-28 10:59:29 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (255, 0, 0)
+2026-04-28 10:59:29 - IDPhotoTool - INFO - 背景替换完成！已替换为红色背景
+2026-04-28 10:59:29 - IDPhotoTool - INFO - 背景替换完成: 红色
+2026-04-28 10:59:29 - IDPhotoTool - INFO - 正在替换背景为红色...
+2026-04-28 10:59:29 - IDPhotoTool - INFO - 检测到人脸: x=72, y=131, w=261, h=261
+2026-04-28 10:59:29 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (72, 131, 261, 261)
+2026-04-28 10:59:29 - IDPhotoTool - INFO - 边缘颜色统计: 均值=[201  76  87], 标准差均值=75.4
+2026-04-28 10:59:29 - IDPhotoTool - INFO - 边缘颜色不均匀，无法通过颜色阈值检测背景
+2026-04-28 10:59:29 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 10:59:29 - IDPhotoTool - INFO - 颜色阈值分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 10:59:29 - IDPhotoTool - INFO - 颜色阈值分割效果不佳，尝试GrabCut
+2026-04-28 10:59:29 - IDPhotoTool - INFO - GrabCut使用人脸定义初始矩形: (0, 0, 413, 579)
+2026-04-28 10:59:29 - IDPhotoTool - ERROR - 改进的GrabCut失败: OpenCV(4.13.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\grabcut.cpp:386: error: (-215:Assertion failed) !bgdSamples.empty() && !fgdSamples.empty() in function 'initGMMs'
+
+2026-04-28 10:59:29 - IDPhotoTool - INFO - GrabCut分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 10:59:29 - IDPhotoTool - WARNING - 所有分割方法效果不佳，使用保守的中心区域分割
+2026-04-28 10:59:29 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 10:59:29 - IDPhotoTool - INFO - 智能分割完成
+2026-04-28 10:59:29 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (255, 0, 0)
+2026-04-28 10:59:29 - IDPhotoTool - INFO - 背景替换完成！已替换为红色背景
+2026-04-28 10:59:29 - IDPhotoTool - INFO - 背景替换完成: 红色
+2026-04-28 10:59:29 - IDPhotoTool - INFO - 正在替换背景为红色...
+2026-04-28 10:59:29 - IDPhotoTool - INFO - 检测到人脸: x=72, y=131, w=261, h=261
+2026-04-28 10:59:29 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (72, 131, 261, 261)
+2026-04-28 10:59:29 - IDPhotoTool - INFO - 边缘颜色统计: 均值=[201  76  87], 标准差均值=75.4
+2026-04-28 10:59:29 - IDPhotoTool - INFO - 边缘颜色不均匀，无法通过颜色阈值检测背景
+2026-04-28 10:59:29 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 10:59:29 - IDPhotoTool - INFO - 颜色阈值分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 10:59:29 - IDPhotoTool - INFO - 颜色阈值分割效果不佳，尝试GrabCut
+2026-04-28 10:59:29 - IDPhotoTool - INFO - GrabCut使用人脸定义初始矩形: (0, 0, 413, 579)
+2026-04-28 10:59:29 - IDPhotoTool - ERROR - 改进的GrabCut失败: OpenCV(4.13.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\grabcut.cpp:386: error: (-215:Assertion failed) !bgdSamples.empty() && !fgdSamples.empty() in function 'initGMMs'
+
+2026-04-28 10:59:29 - IDPhotoTool - INFO - GrabCut分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 10:59:29 - IDPhotoTool - WARNING - 所有分割方法效果不佳，使用保守的中心区域分割
+2026-04-28 10:59:29 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 10:59:29 - IDPhotoTool - INFO - 智能分割完成
+2026-04-28 10:59:29 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (255, 0, 0)
+2026-04-28 10:59:29 - IDPhotoTool - INFO - 背景替换完成！已替换为红色背景
+2026-04-28 10:59:29 - IDPhotoTool - INFO - 背景替换完成: 红色
+2026-04-28 11:00:05 - IDPhotoTool - INFO - 正在替换背景为红色...
+2026-04-28 11:00:05 - IDPhotoTool - INFO - 检测到人脸: x=72, y=131, w=261, h=261
+2026-04-28 11:00:05 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (72, 131, 261, 261)
+2026-04-28 11:00:05 - IDPhotoTool - INFO - 边缘颜色统计: 均值=[201  76  87], 标准差均值=75.4
+2026-04-28 11:00:05 - IDPhotoTool - INFO - 边缘颜色不均匀，无法通过颜色阈值检测背景
+2026-04-28 11:00:05 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 11:00:05 - IDPhotoTool - INFO - 颜色阈值分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 11:00:05 - IDPhotoTool - INFO - 颜色阈值分割效果不佳，尝试GrabCut
+2026-04-28 11:00:05 - IDPhotoTool - INFO - GrabCut使用人脸定义初始矩形: (0, 0, 413, 579)
+2026-04-28 11:00:05 - IDPhotoTool - ERROR - 改进的GrabCut失败: OpenCV(4.13.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\grabcut.cpp:386: error: (-215:Assertion failed) !bgdSamples.empty() && !fgdSamples.empty() in function 'initGMMs'
+
+2026-04-28 11:00:05 - IDPhotoTool - INFO - GrabCut分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 11:00:05 - IDPhotoTool - WARNING - 所有分割方法效果不佳，使用保守的中心区域分割
+2026-04-28 11:00:05 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 11:00:05 - IDPhotoTool - INFO - 智能分割完成
+2026-04-28 11:00:05 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (255, 0, 0)
+2026-04-28 11:00:05 - IDPhotoTool - INFO - 背景替换完成！已替换为红色背景
+2026-04-28 11:00:05 - IDPhotoTool - INFO - 背景替换完成: 红色
+2026-04-28 11:00:05 - IDPhotoTool - INFO - 正在替换背景为红色...
+2026-04-28 11:00:05 - IDPhotoTool - INFO - 检测到人脸: x=72, y=131, w=261, h=261
+2026-04-28 11:00:05 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (72, 131, 261, 261)
+2026-04-28 11:00:05 - IDPhotoTool - INFO - 边缘颜色统计: 均值=[201  76  87], 标准差均值=75.4
+2026-04-28 11:00:05 - IDPhotoTool - INFO - 边缘颜色不均匀，无法通过颜色阈值检测背景
+2026-04-28 11:00:05 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 11:00:05 - IDPhotoTool - INFO - 颜色阈值分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 11:00:05 - IDPhotoTool - INFO - 颜色阈值分割效果不佳，尝试GrabCut
+2026-04-28 11:00:05 - IDPhotoTool - INFO - GrabCut使用人脸定义初始矩形: (0, 0, 413, 579)
+2026-04-28 11:00:05 - IDPhotoTool - ERROR - 改进的GrabCut失败: OpenCV(4.13.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\grabcut.cpp:386: error: (-215:Assertion failed) !bgdSamples.empty() && !fgdSamples.empty() in function 'initGMMs'
+
+2026-04-28 11:00:05 - IDPhotoTool - INFO - GrabCut分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 11:00:05 - IDPhotoTool - WARNING - 所有分割方法效果不佳，使用保守的中心区域分割
+2026-04-28 11:00:05 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 11:00:05 - IDPhotoTool - INFO - 智能分割完成
+2026-04-28 11:00:05 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (255, 0, 0)
+2026-04-28 11:00:05 - IDPhotoTool - INFO - 背景替换完成！已替换为红色背景
+2026-04-28 11:00:05 - IDPhotoTool - INFO - 背景替换完成: 红色
+2026-04-28 11:00:06 - IDPhotoTool - INFO - 正在替换背景为蓝色...
+2026-04-28 11:00:06 - IDPhotoTool - INFO - 检测到人脸: x=72, y=131, w=261, h=261
+2026-04-28 11:00:06 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (72, 131, 261, 261)
+2026-04-28 11:00:06 - IDPhotoTool - INFO - 边缘颜色统计: 均值=[201  76  87], 标准差均值=75.4
+2026-04-28 11:00:06 - IDPhotoTool - INFO - 边缘颜色不均匀，无法通过颜色阈值检测背景
+2026-04-28 11:00:06 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 11:00:06 - IDPhotoTool - INFO - 颜色阈值分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 11:00:06 - IDPhotoTool - INFO - 颜色阈值分割效果不佳，尝试GrabCut
+2026-04-28 11:00:06 - IDPhotoTool - INFO - GrabCut使用人脸定义初始矩形: (0, 0, 413, 579)
+2026-04-28 11:00:06 - IDPhotoTool - ERROR - 改进的GrabCut失败: OpenCV(4.13.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\grabcut.cpp:386: error: (-215:Assertion failed) !bgdSamples.empty() && !fgdSamples.empty() in function 'initGMMs'
+
+2026-04-28 11:00:06 - IDPhotoTool - INFO - GrabCut分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 11:00:06 - IDPhotoTool - WARNING - 所有分割方法效果不佳，使用保守的中心区域分割
+2026-04-28 11:00:06 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 11:00:06 - IDPhotoTool - INFO - 智能分割完成
+2026-04-28 11:00:06 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (67, 142, 219)
+2026-04-28 11:00:06 - IDPhotoTool - INFO - 背景替换完成！已替换为蓝色背景
+2026-04-28 11:00:06 - IDPhotoTool - INFO - 背景替换完成: 蓝色
+2026-04-28 11:00:06 - IDPhotoTool - INFO - 正在替换背景为蓝色...
+2026-04-28 11:00:06 - IDPhotoTool - INFO - 检测到人脸: x=72, y=131, w=261, h=261
+2026-04-28 11:00:06 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (72, 131, 261, 261)
+2026-04-28 11:00:06 - IDPhotoTool - INFO - 边缘颜色统计: 均值=[201  76  87], 标准差均值=75.4
+2026-04-28 11:00:06 - IDPhotoTool - INFO - 边缘颜色不均匀，无法通过颜色阈值检测背景
+2026-04-28 11:00:06 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 11:00:06 - IDPhotoTool - INFO - 颜色阈值分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 11:00:06 - IDPhotoTool - INFO - 颜色阈值分割效果不佳，尝试GrabCut
+2026-04-28 11:00:06 - IDPhotoTool - INFO - GrabCut使用人脸定义初始矩形: (0, 0, 413, 579)
+2026-04-28 11:00:06 - IDPhotoTool - ERROR - 改进的GrabCut失败: OpenCV(4.13.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\grabcut.cpp:386: error: (-215:Assertion failed) !bgdSamples.empty() && !fgdSamples.empty() in function 'initGMMs'
+
+2026-04-28 11:00:06 - IDPhotoTool - INFO - GrabCut分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 11:00:06 - IDPhotoTool - WARNING - 所有分割方法效果不佳，使用保守的中心区域分割
+2026-04-28 11:00:06 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 11:00:06 - IDPhotoTool - INFO - 智能分割完成
+2026-04-28 11:00:06 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (67, 142, 219)
+2026-04-28 11:00:06 - IDPhotoTool - INFO - 背景替换完成！已替换为蓝色背景
+2026-04-28 11:00:06 - IDPhotoTool - INFO - 背景替换完成: 蓝色
+2026-04-28 11:00:07 - IDPhotoTool - INFO - 正在替换背景为蓝色...
+2026-04-28 11:00:07 - IDPhotoTool - INFO - 检测到人脸: x=72, y=131, w=261, h=261
+2026-04-28 11:00:07 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (72, 131, 261, 261)
+2026-04-28 11:00:07 - IDPhotoTool - INFO - 边缘颜色统计: 均值=[201  76  87], 标准差均值=75.4
+2026-04-28 11:00:07 - IDPhotoTool - INFO - 边缘颜色不均匀，无法通过颜色阈值检测背景
+2026-04-28 11:00:07 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 11:00:07 - IDPhotoTool - INFO - 颜色阈值分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 11:00:07 - IDPhotoTool - INFO - 颜色阈值分割效果不佳，尝试GrabCut
+2026-04-28 11:00:07 - IDPhotoTool - INFO - GrabCut使用人脸定义初始矩形: (0, 0, 413, 579)
+2026-04-28 11:00:07 - IDPhotoTool - ERROR - 改进的GrabCut失败: OpenCV(4.13.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\grabcut.cpp:386: error: (-215:Assertion failed) !bgdSamples.empty() && !fgdSamples.empty() in function 'initGMMs'
+
+2026-04-28 11:00:07 - IDPhotoTool - INFO - GrabCut分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 11:00:07 - IDPhotoTool - WARNING - 所有分割方法效果不佳，使用保守的中心区域分割
+2026-04-28 11:00:07 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 11:00:07 - IDPhotoTool - INFO - 智能分割完成
+2026-04-28 11:00:07 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (67, 142, 219)
+2026-04-28 11:00:07 - IDPhotoTool - INFO - 背景替换完成！已替换为蓝色背景
+2026-04-28 11:00:07 - IDPhotoTool - INFO - 背景替换完成: 蓝色
+2026-04-28 11:00:27 - IDPhotoTool - INFO - 应用程序正常退出
