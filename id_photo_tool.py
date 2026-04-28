@@ -206,17 +206,48 @@ class ImageProcessor:
                 logger.error(f"图像文件不存在: {image_path}")
                 return None
             
-            # 使用PIL加载图像
             image = Image.open(image_path)
-            # 转换为RGB模式（处理PNG透明背景等）
-            if image.mode != 'RGB':
-                image = image.convert('RGB')
             
-            logger.info(f"成功加载图像: {image_path}, 尺寸: {image.size}")
+            logger.info(f"成功加载图像: {image_path}, 尺寸: {image.size}, 模式: {image.mode}")
             return image
             
         except Exception as e:
             logger.error(f"加载图像失败: {str(e)}")
+            return None
+    
+    def _get_alpha_mask_from_image(self, image):
+        """
+        从图像中提取alpha通道掩码
+        
+        参数:
+            image: PIL Image对象
+            
+        返回:
+            alpha掩码 (numpy数组，0-1浮点数)，如果没有alpha通道返回None
+        """
+        try:
+            if image.mode == 'RGBA':
+                alpha = np.array(image.split()[-1])
+                alpha_mask = alpha.astype(np.float32) / 255.0
+                logger.info(f"检测到RGBA图像，提取alpha通道，透明像素比例: {np.mean(alpha_mask < 0.5):.2%}")
+                return alpha_mask
+            elif image.mode == 'LA':
+                alpha = np.array(image.split()[-1])
+                alpha_mask = alpha.astype(np.float32) / 255.0
+                logger.info(f"检测到LA图像，提取alpha通道")
+                return alpha_mask
+            elif 'transparency' in image.info:
+                transparency = image.info['transparency']
+                if isinstance(transparency, bytes):
+                    img_rgba = image.convert('RGBA')
+                    alpha = np.array(img_rgba.split()[-1])
+                    alpha_mask = alpha.astype(np.float32) / 255.0
+                    logger.info(f"检测到透明索引图像，提取alpha通道")
+                    return alpha_mask
+            
+            return None
+        except Exception as e:
+            logger.error(f"提取alpha通道失败: {str(e)}")
             return None
     
     def calculate_crop_area(self, image_size, face_rect, target_ratio, mode='auto'):
@@ -338,30 +369,47 @@ class ImageProcessor:
             logger.error(f"图像裁剪失败: {str(e)}")
             return image
     
-    def replace_background(self, image, target_color, method='grabcut'):
+    def replace_background(self, image, target_color, method='grabcut', face_rect=None):
         """
         替换图像背景
         
         参数:
             image: PIL Image对象
             target_color: 目标背景色 (R, G, B)
-            method: 分割方法 'grabcut' 或 'simple'
+            method: 分割方法 'grabcut' 或 'hybrid'
+            face_rect: 人脸框 (x, y, w, h)，用于优化分割
             
         返回:
             背景替换后的PIL Image对象
         """
         try:
-            # 转换为numpy数组
-            img_array = np.array(image)
+            alpha_mask = self._get_alpha_mask_from_image(image)
             
-            if method == 'grabcut' and cv2.__version__:
-                # 使用GrabCut算法进行前景分割
-                result = self._grabcut_segmentation(img_array, target_color)
+            if image.mode == 'RGBA':
+                img_rgb = image.convert('RGB')
+                img_array = np.array(img_rgb)
+            elif image.mode == 'RGB':
+                img_array = np.array(image)
             else:
-                # 使用简单的颜色阈值分割
-                result = self._simple_segmentation(img_array, target_color)
+                img_rgb = image.convert('RGB')
+                img_array = np.array(img_rgb)
             
-            # 转换回PIL Image
+            if alpha_mask is not None:
+                fg_ratio = np.mean(alpha_mask > 0.1)
+                bg_ratio = np.mean(alpha_mask < 0.5)
+                
+                logger.info(f"使用现有alpha通道: 前景比例={fg_ratio:.2%}, 背景比例={bg_ratio:.2%}")
+                
+                if bg_ratio > 0.05:
+                    result = self._apply_alpha_mask(img_array, alpha_mask, target_color)
+                    result_image = Image.fromarray(result)
+                    logger.info(f"使用现有alpha通道完成背景替换")
+                    return result_image
+                else:
+                    logger.info("alpha通道中背景比例过低，继续使用自动分割")
+            
+            result = self._smart_segmentation(img_array, target_color, face_rect)
+            
             result_image = Image.fromarray(result)
             logger.info(f"背景替换完成，目标颜色: {target_color}")
             return result_image
@@ -370,124 +418,1227 @@ class ImageProcessor:
             logger.error(f"背景替换失败: {str(e)}")
             return image
     
-    def _grabcut_segmentation(self, img_array, target_color):
+    def _apply_alpha_mask(self, img_array, alpha_mask, target_color):
         """
-        使用GrabCut算法进行前景分割
+        使用alpha掩码替换背景
         
         参数:
-            img_array: numpy数组格式的图像 (RGB)
-            target_color: 目标背景色 (R, G, B)
+            img_array: RGB图像数组
+            alpha_mask: alpha掩码 (0-1浮点数)
+            target_color: 目标背景色
             
         返回:
-            分割后的图像numpy数组
+            处理后的图像数组
         """
         try:
-            # 转换为BGR格式（OpenCV使用BGR）
+            alpha_mask = self._smooth_alpha_mask(alpha_mask)
+            
+            background = np.full(img_array.shape, target_color, dtype=np.uint8)
+            
+            mask_3d = np.stack([alpha_mask] * 3, axis=-1)
+            result = img_array.astype(np.float32) * mask_3d + \
+                     background.astype(np.float32) * (1 - mask_3d)
+            result = result.astype(np.uint8)
+            
+            logger.info("使用alpha掩码完成背景替换")
+            return result
+            
+        except Exception as e:
+            logger.error(f"应用alpha掩码失败: {str(e)}")
+            return img_array
+    
+    def _smooth_alpha_mask(self, alpha_mask):
+        """
+        平滑alpha掩码，消除锯齿
+        
+        参数:
+            alpha_mask: 原始alpha掩码
+            
+        返回:
+            平滑后的alpha掩码
+        """
+        try:
+            alpha_mask = alpha_mask.astype(np.float32)
+            
+            edge_region = (alpha_mask > 0.05) & (alpha_mask < 0.95)
+            
+            if np.any(edge_region):
+                blurred = cv2.GaussianBlur(alpha_mask, (5, 5), 0)
+                alpha_mask = np.where(edge_region, blurred, alpha_mask)
+            
+            alpha_mask = np.clip(alpha_mask, 0.0, 1.0)
+            
+            return alpha_mask
+            
+        except Exception as e:
+            logger.error(f"平滑alpha掩码失败: {str(e)}")
+            return alpha_mask
+    
+    def _smart_segmentation(self, img_array, target_color, face_rect=None):
+        """
+        智能分割方法 - 优先使用颜色阈值，配合GrabCut验证
+        
+        参数:
+            img_array: RGB图像数组
+            target_color: 目标背景色
+            face_rect: 人脸框
+            
+        返回:
+            处理后的图像数组
+        """
+        try:
+            height, width = img_array.shape[:2]
+            
+            color_mask = self._detect_background_by_color(img_array, face_rect)
+            
+            fg_ratio = np.mean(color_mask)
+            bg_ratio = 1 - fg_ratio
+            
+            logger.info(f"颜色阈值分割结果: 前景比例={fg_ratio:.2%}, 背景比例={bg_ratio:.2%}")
+            
+            if bg_ratio > 0.05 and bg_ratio < 0.95:
+                logger.info("颜色阈值分割有效，使用该结果")
+                alpha_mask = self._create_smooth_alpha(color_mask, img_array)
+            else:
+                logger.info("颜色阈值分割效果不佳，尝试GrabCut")
+                grabcut_mask = self._improved_grabcut(img_array, face_rect)
+                
+                grabcut_fg = np.mean(grabcut_mask)
+                grabcut_bg = 1 - grabcut_fg
+                
+                logger.info(f"GrabCut分割结果: 前景比例={grabcut_fg:.2%}, 背景比例={grabcut_bg:.2%}")
+                
+                if grabcut_bg > 0.05 and grabcut_bg < 0.95:
+                    alpha_mask = self._create_smooth_alpha(grabcut_mask, img_array)
+                else:
+                    logger.warning("所有分割方法效果不佳，使用保守的中心区域分割")
+                    conservative_mask = self._conservative_segmentation(img_array, face_rect)
+                    alpha_mask = self._create_smooth_alpha(conservative_mask, img_array)
+            
+            background = np.full(img_array.shape, target_color, dtype=np.uint8)
+            
+            mask_3d = np.stack([alpha_mask] * 3, axis=-1)
+            result = img_array.astype(np.float32) * mask_3d + \
+                     background.astype(np.float32) * (1 - mask_3d)
+            result = result.astype(np.uint8)
+            
+            result = self._refine_edges(result, img_array, alpha_mask, target_color)
+            
+            logger.info("智能分割完成")
+            return result
+            
+        except Exception as e:
+            logger.error(f"智能分割失败: {str(e)}")
+            return img_array
+    
+    def _detect_background_by_color(self, img_array, face_rect=None):
+        """
+        通过颜色统计检测背景区域
+        
+        参数:
+            img_array: RGB图像数组
+            face_rect: 人脸框
+            
+        返回:
+            前景掩码 (1=前景, 0=背景)
+        """
+        try:
+            height, width = img_array.shape[:2]
+            
             img_bgr = cv2.cvtColor(img_array, cv2.COLOR_RGB2BGR)
+            img_hsv = cv2.cvtColor(img_array, cv2.COLOR_RGB2HSV)
+            img_lab = cv2.cvtColor(img_array, cv2.COLOR_RGB2LAB)
+            gray = cv2.cvtColor(img_array, cv2.COLOR_RGB2GRAY)
             
-            # 创建掩码
+            edge_width = max(5, min(width, height) // 20)
+            
+            edge_samples = {
+                'top': img_array[0:edge_width, :].reshape(-1, 3),
+                'bottom': img_array[-edge_width:, :].reshape(-1, 3),
+                'left': img_array[:, 0:edge_width].reshape(-1, 3),
+                'right': img_array[:, -edge_width:].reshape(-1, 3),
+            }
+            
+            all_edge_pixels = np.vstack(list(edge_samples.values()))
+            
+            if len(all_edge_pixels) == 0:
+                logger.warning("无法获取边缘像素")
+                return np.ones((height, width), np.float32)
+            
+            edge_mean = np.mean(all_edge_pixels, axis=0)
+            edge_std = np.std(all_edge_pixels, axis=0)
+            edge_std_mean = np.mean(edge_std)
+            
+            logger.info(f"边缘颜色统计: 均值={edge_mean.astype(int)}, 标准差均值={edge_std_mean:.1f}")
+            
+            mask = np.ones((height, width), np.float32)
+            
+            if edge_std_mean < 40:
+                logger.info("边缘颜色相对均匀，使用颜色阈值检测背景")
+                
+                color_threshold = max(30, int(edge_std_mean * 2))
+                
+                dist_r = np.abs(img_array[:, :, 0] - edge_mean[0])
+                dist_g = np.abs(img_array[:, :, 1] - edge_mean[1])
+                dist_b = np.abs(img_array[:, :, 2] - edge_mean[2])
+                
+                color_dist = np.sqrt(dist_r**2 + dist_g**2 + dist_b**2)
+                
+                bg_mask_color = color_dist < color_threshold
+                
+                img_hsv_float = img_hsv.astype(np.float32)
+                edge_hsv = cv2.cvtColor(all_edge_pixels.reshape(1, -1, 3), cv2.COLOR_RGB2HSV)[0]
+                edge_hsv_mean = np.mean(edge_hsv, axis=0)
+                
+                h_dist = np.minimum(
+                    np.abs(img_hsv_float[:, :, 0] - edge_hsv_mean[0]),
+                    180 - np.abs(img_hsv_float[:, :, 0] - edge_hsv_mean[0])
+                )
+                s_dist = np.abs(img_hsv_float[:, :, 1] - edge_hsv_mean[1])
+                v_dist = np.abs(img_hsv_float[:, :, 2] - edge_hsv_mean[2])
+                
+                hsv_dist = np.sqrt(h_dist**2 + s_dist**2 + v_dist**2)
+                bg_mask_hsv = hsv_dist < 50
+                
+                bg_mask = np.logical_and(bg_mask_color, bg_mask_hsv)
+                
+                mask = np.where(bg_mask, 0.0, 1.0)
+                
+                if face_rect:
+                    fx, fy, fw, fh = face_rect
+                    
+                    expand_x = int(fw * 0.8)
+                    expand_y = int(fh * 3.0)
+                    
+                    roi_x1 = max(0, fx - expand_x)
+                    roi_y1 = max(0, fy - int(fh * 1.0))
+                    roi_x2 = min(width, fx + fw + expand_x)
+                    roi_y2 = min(height, fy + fh + expand_y)
+                    
+                    mask[roi_y1:roi_y2, roi_x1:roi_x2] = 1.0
+                    logger.info(f"保护人脸区域: ({roi_x1},{roi_y1})-({roi_x2},{roi_y2})")
+                
+                center_x = width // 2
+                center_y = height // 2
+                center_radius_w = width // 4
+                center_radius_h = height // 4
+                
+                y_coords, x_coords = np.ogrid[:height, :width]
+                dist_from_center_x = (x_coords - center_x) / center_radius_w
+                dist_from_center_y = (y_coords - center_y) / center_radius_h
+                dist_from_center = np.sqrt(dist_from_center_x**2 + dist_from_center_y**2)
+                
+                center_mask = (dist_from_center <= 1.0).astype(np.float32)
+                mask = np.maximum(mask, center_mask)
+            else:
+                logger.info("边缘颜色不均匀，无法通过颜色阈值检测背景")
+                mask = self._conservative_segmentation(img_array, face_rect)
+            
+            return mask.astype(np.float32)
+            
+        except Exception as e:
+            logger.error(f"颜色背景检测失败: {str(e)}")
+            return np.ones(img_array.shape[:2], np.float32)
+    
+    def _improved_grabcut(self, img_array, face_rect=None):
+        """
+        改进的GrabCut分割 - 更保守的策略
+        
+        参数:
+            img_array: RGB图像数组
+            face_rect: 人脸框
+            
+        返回:
+            前景掩码
+        """
+        try:
+            img_bgr = cv2.cvtColor(img_array, cv2.COLOR_RGB2BGR)
+            height, width = img_bgr.shape[:2]
+            
             mask = np.zeros(img_bgr.shape[:2], np.uint8)
-            
-            # 创建临时数组
             bgdModel = np.zeros((1, 65), np.float64)
             fgdModel = np.zeros((1, 65), np.float64)
             
-            # 定义初始矩形（假设人物在中间）
-            height, width = img_bgr.shape[:2]
-            rect = (
-                int(width * 0.1),   # x
-                int(height * 0.1),  # y
-                int(width * 0.8),   # w
-                int(height * 0.8)   # h
-            )
+            if face_rect:
+                fx, fy, fw, fh = face_rect
+                
+                rect_x = max(0, int(fx - fw * 0.3))
+                rect_y = max(0, int(fy - fh * 0.5))
+                rect_w = min(width - rect_x, int(fw * 1.6))
+                rect_h = min(height - rect_y, int(fh * 3.0))
+                
+                rect = (rect_x, rect_y, rect_w, rect_h)
+                logger.info(f"GrabCut使用人脸定义初始矩形: {rect}")
+            else:
+                rect_x = int(width * 0.25)
+                rect_y = int(height * 0.15)
+                rect_w = int(width * 0.50)
+                rect_h = int(height * 0.70)
+                rect = (rect_x, rect_y, rect_w, rect_h)
+                logger.info(f"GrabCut使用默认初始矩形: {rect}")
             
-            # 运行GrabCut算法
             cv2.grabCut(
                 img_bgr, mask, rect, bgdModel, fgdModel,
                 5, cv2.GC_INIT_WITH_RECT
             )
             
-            # 创建二值掩码
-            # GC_BGD=0, GC_FGD=1, GC_PR_BGD=2, GC_PR_FGD=3
-            mask2 = np.where((mask == 2) | (mask == 0), 0, 1).astype('uint8')
+            gc_bgd = 0
+            gc_fgd = 1
+            gc_pr_bgd = 2
+            gc_pr_fgd = 3
             
-            # 对掩码进行高斯模糊，实现边缘自然过渡
-            mask_blurred = cv2.GaussianBlur(mask2.astype(np.float32), (5, 5), 0)
-            mask_blurred = np.clip(mask_blurred, 0, 1)
+            fg_mask = np.where(
+                (mask == gc_fgd),
+                1, 0
+            ).astype(np.uint8)
             
-            # 创建目标背景
-            background = np.full(img_array.shape, target_color, dtype=np.uint8)
+            pr_fg_mask = np.where(
+                (mask == gc_pr_fgd),
+                1, 0
+            ).astype(np.uint8)
             
-            # 混合前景和背景
-            # result = foreground * alpha + background * (1 - alpha)
-            mask_3d = np.stack([mask_blurred] * 3, axis=-1)
-            result = (img_array * mask_3d + background * (1 - mask_3d)).astype(np.uint8)
+            bg_mask = np.where(
+                (mask == gc_bgd) | (mask == gc_pr_bgd),
+                1, 0
+            ).astype(np.uint8)
             
-            logger.info("GrabCut分割完成")
+            logger.info(f"GrabCut结果: 确定前景={np.sum(fg_mask)}, 可能前景={np.sum(pr_fg_mask)}, 背景={np.sum(bg_mask)}")
+            
+            final_mask = fg_mask.astype(np.float32)
+            
+            if np.sum(pr_fg_mask) > 0 and np.sum(bg_mask) > 0:
+                pr_fg_region = (pr_fg_mask == 1)
+                
+                img_lab = cv2.cvtColor(img_array, cv2.COLOR_RGB2LAB)
+                
+                fg_pixels = img_lab[fg_mask == 1]
+                bg_pixels = img_lab[bg_mask == 1]
+                
+                if len(fg_pixels) > 10 and len(bg_pixels) > 10:
+                    fg_mean = np.mean(fg_pixels, axis=0)
+                    bg_mean = np.mean(bg_pixels, axis=0)
+                    
+                    pr_pixels = img_lab[pr_fg_region]
+                    
+                    dist_to_fg = np.sqrt(np.sum((pr_pixels - fg_mean)**2, axis=1))
+                    dist_to_bg = np.sqrt(np.sum((pr_pixels - bg_mean)**2, axis=1))
+                    
+                    is_fg = dist_to_fg < dist_to_bg
+                    
+                    final_mask[pr_fg_region] = np.where(is_fg, 1.0, 0.0)
+                else:
+                    final_mask[pr_fg_region] = 0.5
+            else:
+                final_mask = np.maximum(final_mask, pr_fg_mask.astype(np.float32) * 0.3)
+            
+            if face_rect:
+                fx, fy, fw, fh = face_rect
+                expand_x = int(fw * 0.5)
+                expand_y = int(fh * 2.0)
+                roi_x1 = max(0, fx - expand_x)
+                roi_y1 = max(0, fy - int(fh * 0.5))
+                roi_x2 = min(width, fx + fw + expand_x)
+                roi_y2 = min(height, fy + fh + expand_y)
+                final_mask[roi_y1:roi_y2, roi_x1:roi_x2] = np.maximum(
+                    final_mask[roi_y1:roi_y2, roi_x1:roi_x2], 0.8
+                )
+            
+            return final_mask
+            
+        except Exception as e:
+            logger.error(f"改进的GrabCut失败: {str(e)}")
+            return np.ones(img_array.shape[:2], np.float32)
+    
+    def _conservative_segmentation(self, img_array, face_rect=None):
+        """
+        保守的分割方法 - 仅当其他方法都失败时使用
+        
+        参数:
+            img_array: RGB图像数组
+            face_rect: 人脸框
+            
+        返回:
+            前景掩码
+        """
+        try:
+            height, width = img_array.shape[:2]
+            mask = np.ones((height, width), np.float32)
+            
+            if face_rect:
+                fx, fy, fw, fh = face_rect
+                
+                expand_x = int(fw * 1.0)
+                expand_y = int(fh * 3.5)
+                
+                roi_x1 = max(0, fx - expand_x)
+                roi_y1 = max(0, fy - int(fh * 1.0))
+                roi_x2 = min(width, fx + fw + expand_x)
+                roi_y2 = min(height, fy + fh + expand_y)
+                
+                mask[:] = 0.0
+                mask[roi_y1:roi_y2, roi_x1:roi_x2] = 1.0
+                
+                logger.info(f"保守分割: 使用人脸区域定义前景")
+            else:
+                center_x = width // 2
+                center_y = height // 2
+                
+                roi_w = int(width * 0.6)
+                roi_h = int(height * 0.8)
+                
+                roi_x1 = max(0, center_x - roi_w // 2)
+                roi_y1 = max(0, center_y - roi_h // 2)
+                roi_x2 = min(width, roi_x1 + roi_w)
+                roi_y2 = min(height, roi_y1 + roi_h)
+                
+                mask[:] = 0.0
+                mask[roi_y1:roi_y2, roi_x1:roi_x2] = 1.0
+                
+                logger.info(f"保守分割: 使用中心区域定义前景")
+            
+            return mask
+            
+        except Exception as e:
+            logger.error(f"保守分割失败: {str(e)}")
+            return np.ones(img_array.shape[:2], np.float32)
+    
+    def _create_smooth_alpha(self, mask, img_array):
+        """
+        创建平滑的alpha掩码
+        
+        参数:
+            mask: 二值掩码 (0-1)
+            img_array: RGB图像数组
+            
+        返回:
+            平滑的alpha掩码
+        """
+        try:
+            mask = mask.astype(np.float32)
+            
+            mask_uint8 = (mask * 255).astype(np.uint8)
+            
+            contours, _ = cv2.findContours(
+                mask_uint8, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE
+            )
+            
+            boundary_mask = np.zeros(mask.shape, np.float32)
+            if contours:
+                cv2.drawContours(boundary_mask, contours, -1, 1, thickness=15)
+            
+            blurred_5 = cv2.GaussianBlur(mask, (5, 5), 0)
+            blurred_11 = cv2.GaussianBlur(mask, (11, 11), 0)
+            blurred_15 = cv2.GaussianBlur(mask, (15, 15), 0)
+            
+            alpha = blurred_11.copy()
+            
+            boundary_region = boundary_mask > 0.3
+            alpha[boundary_region] = blurred_15[boundary_region]
+            
+            inner_region = (mask > 0.9) & (boundary_mask < 0.1)
+            alpha[inner_region] = 1.0
+            
+            edge_region = (alpha > 0.05) & (alpha < 0.95)
+            if np.any(edge_region):
+                edge_blurred = cv2.GaussianBlur(alpha, (3, 3), 0)
+                alpha = np.where(edge_region, edge_blurred, alpha)
+            
+            alpha = np.clip(alpha, 0.0, 1.0)
+            
+            return alpha
+            
+        except Exception as e:
+            logger.error(f"创建平滑alpha失败: {str(e)}")
+            return cv2.GaussianBlur(mask.astype(np.float32), (11, 11), 0)
+    
+    def _refine_edges(self, result, original, alpha_mask, target_color):
+        """
+        优化边缘颜色，消除锯齿和颜色残留
+        
+        参数:
+            result: 当前结果图像
+            original: 原始图像
+            alpha_mask: alpha掩码
+            target_color: 目标背景色
+            
+        返回:
+            优化后的图像
+        """
+        try:
+            edge_region = (alpha_mask > 0.05) & (alpha_mask < 0.95)
+            
+            if not np.any(edge_region):
+                return result
+            
+            original_float = original.astype(np.float32)
+            result_float = result.astype(np.float32)
+            target_float = np.array(target_color, dtype=np.float32)
+            
+            for i in range(3):
+                color_diff = np.abs(original_float[:, :, i] - target_float[i])
+                
+                adjustment = 1.0 - (color_diff / 255.0) * 0.5
+                
+                edge_float = edge_region.astype(np.float32)
+                new_alpha = alpha_mask * (1.0 - edge_float * adjustment * 0.2)
+                
+                result_float[:, :, i] = (
+                    original_float[:, :, i] * new_alpha +
+                    target_float[i] * (1.0 - new_alpha)
+                )
+            
+            result_float = np.clip(result_float, 0, 255)
+            result = result_float.astype(np.uint8)
+            
+            kernel = np.ones((3, 3), np.float32) / 9.0
+            edge_3d = np.stack([edge_region.astype(np.float32)] * 3, axis=-1)
+            
+            for i in range(3):
+                blurred = cv2.filter2D(result[:, :, i].astype(np.float32), -1, kernel)
+                result[:, :, i] = (
+                    result[:, :, i].astype(np.float32) * (1 - edge_3d[:, :, i] * 0.25) +
+                    blurred * edge_3d[:, :, i] * 0.25
+                ).astype(np.uint8)
+            
             return result
             
         except Exception as e:
-            logger.error(f"GrabCut分割失败: {str(e)}，使用简单分割")
-            return self._simple_segmentation(img_array, target_color)
+            logger.error(f"边缘优化失败: {str(e)}")
+            return result
     
-    def _simple_segmentation(self, img_array, target_color):
+    def _grabcut_segmentation_v2(self, img_array, target_color, face_rect=None):
         """
-        使用简单的颜色阈值分割
+        修复版GrabCut分割 - 正确处理掩码逻辑
+        
+        关键修复：
+        1. 正确的掩码逻辑：GC_BGD(0)和GC_PR_BGD(2)都是背景
+        2. 更保守的形态学操作，避免删除人物部分
+        3. 人脸区域强制保护
+        4. 简化但有效的边缘过渡
+        
+        参数:
+            img_array: RGB格式图像数组
+            target_color: 目标背景色
+            face_rect: 人脸框
+            
+        返回:
+            处理后的图像数组
+        """
+        try:
+            img_bgr = cv2.cvtColor(img_array, cv2.COLOR_RGB2BGR)
+            height, width = img_bgr.shape[:2]
+            
+            mask = np.zeros(img_bgr.shape[:2], np.uint8)
+            bgdModel = np.zeros((1, 65), np.float64)
+            fgdModel = np.zeros((1, 65), np.float64)
+            
+            if face_rect:
+                fx, fy, fw, fh = face_rect
+                
+                rect_x = max(0, int(fx - fw * 0.5))
+                rect_y = max(0, int(fy - fh * 1.5))
+                rect_w = min(width - rect_x, int(fw * 2.0))
+                rect_h = min(height - rect_y, int(fh * 5.0))
+                
+                rect = (rect_x, rect_y, rect_w, rect_h)
+                logger.info(f"使用人脸定义初始矩形: {rect}")
+            else:
+                rect = (
+                    int(width * 0.15),
+                    int(height * 0.05),
+                    int(width * 0.70),
+                    int(height * 0.90)
+                )
+                logger.info(f"使用默认初始矩形: {rect}")
+            
+            cv2.grabCut(
+                img_bgr, mask, rect, bgdModel, fgdModel,
+                8, cv2.GC_INIT_WITH_RECT
+            )
+            
+            gc_bgd = 0
+            gc_fgd = 1
+            gc_pr_bgd = 2
+            gc_pr_fgd = 3
+            
+            fg_mask = np.where(
+                (mask == gc_fgd) | (mask == gc_pr_fgd),
+                1, 0
+            ).astype(np.uint8)
+            
+            bg_mask = np.where(
+                (mask == gc_bgd) | (mask == gc_pr_bgd),
+                1, 0
+            ).astype(np.uint8)
+            
+            logger.info(f"GrabCut完成: 前景像素={np.sum(fg_mask)}, 背景像素={np.sum(bg_mask)}")
+            
+            fg_mask = self._refine_mask_v2(fg_mask, img_bgr, face_rect, is_foreground=True)
+            
+            alpha_mask = self._create_alpha_mask_v2(fg_mask, img_bgr)
+            
+            background = np.full(img_array.shape, target_color, dtype=np.uint8)
+            
+            mask_3d = np.stack([alpha_mask] * 3, axis=-1)
+            result = img_array.astype(np.float32) * mask_3d + \
+                     background.astype(np.float32) * (1 - mask_3d)
+            result = result.astype(np.uint8)
+            
+            result = self._smooth_edge_v2(result, img_array, alpha_mask, target_color)
+            
+            logger.info("修复版GrabCut分割完成")
+            return result
+            
+        except Exception as e:
+            logger.error(f"修复版GrabCut失败: {str(e)}，使用鲁棒分割")
+            return self._robust_segmentation(img_array, target_color, face_rect)
+    
+    def _hybrid_segmentation(self, img_array, target_color, face_rect=None):
+        """
+        混合分割方法：结合颜色阈值、边缘检测和形态学操作
         
         参数:
             img_array: numpy数组格式的图像 (RGB)
             target_color: 目标背景色 (R, G, B)
+            face_rect: 人脸框 (x, y, w, h)
             
         返回:
             分割后的图像numpy数组
         """
         try:
-            # 转换为HSV颜色空间，便于颜色分割
-            img_hsv = cv2.cvtColor(img_array, cv2.COLOR_RGB2HSV)
+            height, width = img_array.shape[:2]
             
-            # 检测主要背景颜色（假设背景是单一颜色）
-            # 这里使用简单的边缘检测来创建掩码
+            # 转换为不同颜色空间
+            img_hsv = cv2.cvtColor(img_array, cv2.COLOR_RGB2HSV)
+            img_lab = cv2.cvtColor(img_array, cv2.COLOR_RGB2LAB)
             gray = cv2.cvtColor(img_array, cv2.COLOR_RGB2GRAY)
             
-            # 使用Canny边缘检测
+            # 创建初始掩码
+            mask = np.zeros(gray.shape, np.uint8)
+            
+            # 如果有人脸信息，人脸区域肯定是前景
+            if face_rect:
+                fx, fy, fw, fh = face_rect
+                # 扩展人脸区域
+                expand_x = int(fw * 0.5)
+                expand_y = int(fh * 2.0)
+                roi_x1 = max(0, fx - expand_x)
+                roi_y1 = max(0, fy - expand_y // 2)
+                roi_x2 = min(width, fx + fw + expand_x)
+                roi_y2 = min(height, fy + fh + expand_y)
+                mask[roi_y1:roi_y2, roi_x1:roi_x2] = 1
+                logger.info(f"基于人脸信息创建初始前景区域")
+            
+            # 方法1: 使用Canny边缘检测 + 轮廓
+            edges = cv2.Canny(gray, 30, 100)
+            
+            # 使用不同大小的核进行形态学操作
+            kernel_small = np.ones((3, 3), np.uint8)
+            kernel_medium = np.ones((7, 7), np.uint8)
+            kernel_large = np.ones((15, 15), np.uint8)
+            
+            # 膨胀边缘以连接断开的部分
+            edges_dilated = cv2.dilate(edges, kernel_medium, iterations=2)
+            
+            # 查找轮廓
+            contours, _ = cv2.findContours(
+                edges_dilated, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE
+            )
+            
+            # 填充轮廓
+            mask_contour = np.zeros(gray.shape, np.uint8)
+            if contours:
+                # 按面积排序
+                contours = sorted(contours, key=cv2.contourArea, reverse=True)
+                # 填充较大的轮廓
+                min_area = width * height * 0.01  # 至少占画面1%
+                for contour in contours:
+                    area = cv2.contourArea(contour)
+                    if area > min_area:
+                        cv2.drawContours(mask_contour, [contour], 0, 1, -1)
+            
+            # 方法2: 使用颜色阈值检测背景
+            # 假设背景是相对均匀的颜色，采样图像边缘
+            edge_samples = []
+            edge_width = 20  # 采样边缘20像素宽度
+            
+            # 采样四个边缘
+            edge_samples.extend(gray[0:edge_width, :].flatten())  # 上边
+            edge_samples.extend(gray[-edge_width:, :].flatten())  # 下边
+            edge_samples.extend(gray[:, 0:edge_width].flatten())  # 左边
+            edge_samples.extend(gray[:, -edge_width:].flatten())  # 右边
+            
+            # 计算边缘颜色的统计值
+            if edge_samples:
+                edge_mean = np.mean(edge_samples)
+                edge_std = np.std(edge_samples)
+                
+                # 如果边缘颜色相对均匀，使用颜色阈值
+                if edge_std < 30:  # 标准差小表示颜色均匀
+                    # 灰度阈值
+                    lower_bg = max(0, edge_mean - 40)
+                    upper_bg = min(255, edge_mean + 40)
+                    
+                    # 创建背景掩码
+                    bg_mask_gray = cv2.inRange(gray, int(lower_bg), int(upper_bg))
+                    
+                    # 同时考虑HSV空间的饱和度（背景通常饱和度较低）
+                    s_channel = img_hsv[:, :, 1]
+                    bg_mask_sat = cv2.inRange(s_channel, 0, 60)  # 低饱和度
+                    
+                    # 结合两个掩码
+                    bg_mask = cv2.bitwise_and(bg_mask_gray, bg_mask_sat)
+                    
+                    # 背景掩码取反得到前景掩码
+                    mask_color = cv2.bitwise_not(bg_mask) // 255
+                else:
+                    # 边缘颜色不均匀，不使用颜色阈值
+                    mask_color = np.ones(gray.shape, np.uint8)
+            else:
+                mask_color = np.ones(gray.shape, np.uint8)
+            
+            # 合并所有掩码
+            # 人脸区域掩码 + 轮廓掩码 + 颜色掩码
+            combined_mask = np.zeros(gray.shape, np.uint8)
+            
+            # 如果有人脸区域，优先使用
+            if face_rect:
+                combined_mask = mask.copy()
+                # 与轮廓掩码进行或操作
+                combined_mask = cv2.bitwise_or(combined_mask, mask_contour)
+                # 与颜色掩码进行与操作（保留颜色掩码认为是前景的区域）
+                combined_mask = cv2.bitwise_or(combined_mask, mask_color)
+            else:
+                # 没有人脸时，主要使用轮廓和颜色
+                combined_mask = cv2.bitwise_or(mask_contour, mask_color)
+            
+            # 形态学优化
+            combined_mask = self._refine_mask(combined_mask, cv2.cvtColor(img_array, cv2.COLOR_RGB2BGR), face_rect)
+            
+            # 创建alpha掩码
+            alpha_mask = self._create_alpha_mask(combined_mask, cv2.cvtColor(img_array, cv2.COLOR_RGB2BGR))
+            
+            # 创建目标背景
+            background = np.full(img_array.shape, target_color, dtype=np.uint8)
+            
+            # 混合前景和背景
+            mask_3d = np.stack([alpha_mask] * 3, axis=-1)
+            result = (img_array * mask_3d + background * (1 - mask_3d)).astype(np.uint8)
+            
+            # 边缘颜色校正
+            result = self._edge_color_correction(result, img_array, alpha_mask, target_color)
+            
+            logger.info("混合分割完成")
+            return result
+            
+        except Exception as e:
+            logger.error(f"混合分割失败: {str(e)}")
+            return img_array
+    
+    def _refine_mask(self, mask, img_bgr, face_rect=None):
+        """
+        优化掩码：使用形态学操作
+        
+        参数:
+            mask: 输入二值掩码 (0或1)
+            img_bgr: BGR格式图像
+            face_rect: 人脸框
+            
+        返回:
+            优化后的二值掩码
+        """
+        try:
+            height, width = mask.shape[:2]
+            
+            # 确保掩码是uint8类型
+            mask = mask.astype(np.uint8)
+            
+            # 创建不同大小的结构元素
+            kernel_small = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3))
+            kernel_medium = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7))
+            kernel_large = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15))
+            
+            # 如果有人脸，确保人脸区域始终是前景
+            if face_rect:
+                fx, fy, fw, fh = face_rect
+                # 扩展人脸区域
+                expand_x = int(fw * 0.3)
+                expand_y = int(fh * 1.5)
+                roi_x1 = max(0, fx - expand_x)
+                roi_y1 = max(0, fy - expand_y // 2)
+                roi_x2 = min(width, fx + fw + expand_x)
+                roi_y2 = min(height, fy + fh + expand_y)
+                
+                # 强制设置为前景
+                mask[roi_y1:roi_y2, roi_x1:roi_x2] = 1
+            
+            # 形态学闭运算：填充前景中的小孔
+            mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, kernel_medium)
+            
+            # 形态学开运算：去除小的前景噪点
+            mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, kernel_small)
+            
+            # 移除小的连通区域
+            num_labels, labels, stats, _ = cv2.connectedComponentsWithStats(mask, connectivity=8)
+            
+            if num_labels > 1:
+                # 按面积排序（跳过背景标签0）
+                areas = stats[1:, cv2.CC_STAT_AREA]
+                if len(areas) > 0:
+                    max_area_idx = np.argmax(areas) + 1  # +1是因为跳过了背景
+                    
+                    # 创建新掩码，只保留最大的连通区域
+                    new_mask = np.zeros(mask.shape, np.uint8)
+                    new_mask[labels == max_area_idx] = 1
+                    
+                    # 但是如果有人脸区域，需要保留
+                    if face_rect:
+                        fx, fy, fw, fh = face_rect
+                        roi_x1 = max(0, fx - int(fw * 0.3))
+                        roi_y1 = max(0, fy - int(fh * 0.5))
+                        roi_x2 = min(width, fx + fw + int(fw * 0.3))
+                        roi_y2 = min(height, fy + fh + int(fh * 1.0))
+                        new_mask[roi_y1:roi_y2, roi_x1:roi_x2] = 1
+                    
+                    mask = new_mask
+            
+            # 最后再做一次闭运算确保连通
+            mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, kernel_large)
+            
+            return mask.astype(np.float32)
+            
+        except Exception as e:
+            logger.error(f"掩码优化失败: {str(e)}")
+            return mask.astype(np.float32)
+    
+    def _create_alpha_mask(self, mask, img_bgr):
+        """
+        创建精细的alpha掩码，实现自然的边缘过渡
+        
+        参数:
+            mask: 二值掩码 (0或1)
+            img_bgr: BGR格式图像，用于边缘检测辅助
+            
+        返回:
+            alpha掩码 (0.0到1.0之间的浮点数)
+        """
+        try:
+            # 确保掩码是float32
+            mask = mask.astype(np.float32)
+            
+            # 方法1: 距离变换 + 高斯模糊
+            # 计算距离变换
+            dist_transform = cv2.distanceTransform(
+                mask.astype(np.uint8), 
+                cv2.DIST_L2, 
+                5
+            )
+            
+            # 归一化距离变换
+            dist_normalized = cv2.normalize(dist_transform, None, 0, 1, cv2.NORM_MINMAX)
+            
+            # 方法2: 边缘检测辅助
+            # 检测图像边缘
+            gray = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2GRAY)
             edges = cv2.Canny(gray, 50, 150)
             
             # 膨胀边缘
             kernel = np.ones((5, 5), np.uint8)
             edges_dilated = cv2.dilate(edges, kernel, iterations=2)
             
-            # 填充轮廓内部
+            # 方法3: 多级高斯模糊
+            # 对原始掩码进行不同程度的模糊
+            blurred_weak = cv2.GaussianBlur(mask, (7, 7), 0)
+            blurred_medium = cv2.GaussianBlur(mask, (15, 15), 0)
+            blurred_strong = cv2.GaussianBlur(mask, (31, 31), 0)
+            
+            # 组合多种方法
+            # 核心区域：完全不透明
+            # 过渡区域：基于距离和模糊
+            # 边缘区域：使用图像边缘信息
+            
+            # 找到掩码的边界
+            contours, _ = cv2.findContours(
+                mask.astype(np.uint8), 
+                cv2.RETR_EXTERNAL, 
+                cv2.CHAIN_APPROX_SIMPLE
+            )
+            
+            # 创建边界掩码
+            boundary_mask = np.zeros(mask.shape, np.float32)
+            if contours:
+                cv2.drawContours(boundary_mask, contours, -1, 1, thickness=15)
+            
+            # 组合alpha
+            # 基础：使用中等模糊
+            alpha = blurred_medium.copy()
+            
+            # 在边界区域，使用更强的模糊以获得更平滑的过渡
+            boundary_region = boundary_mask > 0.5
+            alpha[boundary_region] = blurred_strong[boundary_region]
+            
+            # 在距离变换值高的区域（远离边界），确保完全不透明
+            far_from_edge = dist_normalized > 0.3
+            alpha[far_from_edge] = 1.0
+            
+            # 在非常接近背景的区域，使用更柔和的过渡
+            near_edge = (dist_normalized > 0.05) & (dist_normalized <= 0.2)
+            alpha[near_edge] = blurred_weak[near_edge] * 0.7 + alpha[near_edge] * 0.3
+            
+            # 确保alpha在0-1范围内
+            alpha = np.clip(alpha, 0.0, 1.0)
+            
+            # 最后再做一次轻微的整体模糊，确保过渡自然
+            alpha = cv2.GaussianBlur(alpha, (3, 3), 0)
+            alpha = np.clip(alpha, 0.0, 1.0)
+            
+            return alpha
+            
+        except Exception as e:
+            logger.error(f"创建alpha掩码失败: {str(e)}")
+            # 降级到简单模糊
+            return cv2.GaussianBlur(mask.astype(np.float32), (15, 15), 0)
+    
+    def _edge_color_correction(self, result, original, alpha_mask, target_color):
+        """
+        边缘颜色校正：消除边缘处的颜色残留
+        
+        参数:
+            result: 当前结果图像
+            original: 原始图像
+            alpha_mask: alpha掩码
+            target_color: 目标背景色
+            
+        返回:
+            颜色校正后的图像
+        """
+        try:
+            # 找到边缘区域（alpha在0.1到0.9之间的区域）
+            edge_region = (alpha_mask > 0.1) & (alpha_mask < 0.9)
+            
+            if not np.any(edge_region):
+                return result
+            
+            # 对边缘区域进行颜色修正
+            # 将边缘像素与目标背景色进行更自然的混合
+            
+            # 计算原始颜色与目标颜色的差异
+            original_float = original.astype(np.float32)
+            target_float = np.array(target_color, dtype=np.float32)
+            
+            # 对每个边缘像素，根据其与背景色的相似性调整alpha
+            # 计算颜色距离（简化版）
+            for i in range(3):
+                color_diff = np.abs(original_float[:, :, i] - target_float[i])
+                # 颜色越接近目标色，越应该被视为背景
+                adjustment = 1.0 - (color_diff / 255.0) * 0.5
+                
+                # 只在边缘区域应用
+                adjustment_mask = edge_region.astype(np.float32)
+                adjusted_alpha = alpha_mask * (1.0 - adjustment_mask * adjustment * 0.3)
+                
+                # 重新混合
+                result_float = result.astype(np.float32)
+                result_float[:, :, i] = (
+                    original_float[:, :, i] * adjusted_alpha + 
+                    target_float[i] * (1.0 - adjusted_alpha)
+                )
+                
+                result = result_float.astype(np.uint8)
+            
+            return result
+            
+        except Exception as e:
+            logger.error(f"边缘颜色校正失败: {str(e)}")
+            return result
+    
+    def _refine_mask_v2(self, mask, img_bgr, face_rect=None, is_foreground=True):
+        """
+        修复版掩码优化 - 更保守的策略，保护人物身体部分
+        
+        关键改进：
+        1. 不激进地删除连通区域
+        2. 优先保护人脸和中心区域
+        3. 更保守的形态学操作
+        
+        参数:
+            mask: 输入二值掩码
+            img_bgr: BGR图像
+            face_rect: 人脸框
+            is_foreground: 是否是前景掩码
+            
+        返回:
+            优化后的掩码
+        """
+        try:
+            height, width = mask.shape[:2]
+            mask = mask.astype(np.uint8)
+            
+            kernel_small = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3))
+            kernel_medium = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))
+            
+            if face_rect:
+                fx, fy, fw, fh = face_rect
+                expand_x = int(fw * 0.5)
+                expand_y = int(fh * 3.0)
+                roi_x1 = max(0, fx - expand_x)
+                roi_y1 = max(0, fy - int(fh * 1.0))
+                roi_x2 = min(width, fx + fw + expand_x)
+                roi_y2 = min(height, fy + fh + expand_y)
+                
+                mask[roi_y1:roi_y2, roi_x1:roi_x2] = 1
+                logger.info(f"保护人脸区域: ({roi_x1},{roi_y1})-({roi_x2},{roi_y2})")
+            
+            center_x = width // 2
+            center_y = height // 2
+            center_radius = min(width, height) // 4
+            
+            y_coords, x_coords = np.ogrid[:height, :width]
+            dist_from_center = np.sqrt((x_coords - center_x)**2 + (y_coords - center_y)**2)
+            center_mask = (dist_from_center <= center_radius).astype(np.uint8)
+            
+            mask = cv2.bitwise_or(mask, center_mask)
+            
+            mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, kernel_medium)
+            mask = cv2.morphologyEx(mask, cv2.MORPH_DILATE, kernel_small)
+            
+            num_labels, labels, stats, _ = cv2.connectedComponentsWithStats(mask, connectivity=8)
+            
+            if num_labels > 1:
+                areas = stats[1:, cv2.CC_STAT_AREA]
+                if len(areas) > 0:
+                    min_area = height * width * 0.02
+                    
+                    new_mask = np.zeros(mask.shape, np.uint8)
+                    
+                    for i in range(1, num_labels):
+                        if stats[i, cv2.CC_STAT_AREA] >= min_area:
+                            new_mask[labels == i] = 1
+                    
+                    if face_rect:
+                        fx, fy, fw, fh = face_rect
+                        roi_x1 = max(0, fx - int(fw * 0.3))
+                        roi_y1 = max(0, fy - int(fh * 0.5))
+                        roi_x2 = min(width, fx + fw + int(fw * 0.3))
+                        roi_y2 = min(height, fy + fh + int(fh * 1.5))
+                        new_mask[roi_y1:roi_y2, roi_x1:roi_x2] = 1
+                    
+                    mask = new_mask
+            
+            mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, kernel_medium)
+            
+            logger.info(f"掩码优化完成: 前景像素={np.sum(mask)}")
+            return mask.astype(np.float32)
+            
+        except Exception as e:
+            logger.error(f"掩码优化v2失败: {str(e)}")
+            return mask.astype(np.float32)
+    
+    def _create_alpha_mask_v2(self, mask, img_bgr):
+        """
+        简化但更有效的alpha掩码创建
+        
+        参数:
+            mask: 二值掩码
+            img_bgr: BGR图像
+            
+        返回:
+            alpha掩码 (0.0-1.0)
+        """
+        try:
+            mask = mask.astype(np.float32)
+            
+            kernel_5 = (5, 5)
+            kernel_11 = (11, 11)
+            kernel_15 = (15, 15)
+            
+            blurred_5 = cv2.GaussianBlur(mask, kernel_5, 0)
+            blurred_11 = cv2.GaussianBlur(mask, kernel_11, 0)
+            blurred_15 = cv2.GaussianBlur(mask, kernel_15, 0)
+            
+            contours, _ = cv2.findContours(
+                mask.astype(np.uint8),
+                cv2.RETR_EXTERNAL,
+                cv2.CHAIN_APPROX_SIMPLE
+            )
+            
+            boundary_mask = np.zeros(mask.shape, np.float32)
+            if contours:
+                cv2.drawContours(boundary_mask, contours, -1, 1, thickness=20)
+            
+            alpha = blurred_11.copy()
+            
+            boundary_region = boundary_mask > 0.3
+            alpha[boundary_region] = blurred_15[boundary_region]
+            
+            inner_region = (mask > 0.9) & (boundary_mask < 0.1)
+            alpha[inner_region] = 1.0
+            
+            edge_region = (alpha > 0.05) & (alpha < 0.95)
+            alpha_edge = alpha[edge_region]
+            alpha_edge = cv2.GaussianBlur(alpha_edge.reshape(-1, 1), (1, 3), 0).flatten()
+            alpha[edge_region] = alpha_edge
+            
+            alpha = np.clip(alpha, 0.0, 1.0)
+            
+            alpha = cv2.GaussianBlur(alpha, (3, 3), 0)
+            alpha = np.clip(alpha, 0.0, 1.0)
+            
+            return alpha
+            
+        except Exception as e:
+            logger.error(f"创建alpha掩码v2失败: {str(e)}")
+            return cv2.GaussianBlur(mask.astype(np.float32), (11, 11), 0)
+    
+    def _smooth_edge_v2(self, result, original, alpha_mask, target_color):
+        """
+        简化版边缘平滑 - 减少锯齿和颜色残留
+        
+        参数:
+            result: 当前结果
+            original: 原始图像
+            alpha_mask: alpha掩码
+            target_color: 目标背景色
+            
+        返回:
+            处理后的图像
+        """
+        try:
+            edge_region = (alpha_mask > 0.05) & (alpha_mask < 0.95)
+            
+            if not np.any(edge_region):
+                return result
+            
+            original_float = original.astype(np.float32)
+            result_float = result.astype(np.float32)
+            target_float = np.array(target_color, dtype=np.float32)
+            
+            for i in range(3):
+                color_diff = np.abs(original_float[:, :, i] - target_float[i])
+                
+                adjustment = 1.0 - (color_diff / 255.0) * 0.6
+                
+                edge_float = edge_region.astype(np.float32)
+                new_alpha = alpha_mask * (1.0 - edge_float * adjustment * 0.25)
+                
+                result_float[:, :, i] = (
+                    original_float[:, :, i] * new_alpha +
+                    target_float[i] * (1.0 - new_alpha)
+                )
+            
+            result_float = np.clip(result_float, 0, 255)
+            result = result_float.astype(np.uint8)
+            
+            kernel = np.ones((3, 3), np.float32) / 9.0
+            
+            edge_3d = np.stack([edge_region.astype(np.float32)] * 3, axis=-1)
+            
+            for i in range(3):
+                blurred = cv2.filter2D(result[:, :, i].astype(np.float32), -1, kernel)
+                result[:, :, i] = (
+                    result[:, :, i].astype(np.float32) * (1 - edge_3d[:, :, i] * 0.3) +
+                    blurred * edge_3d[:, :, i] * 0.3
+                ).astype(np.uint8)
+            
+            return result
+            
+        except Exception as e:
+            logger.error(f"边缘平滑v2失败: {str(e)}")
+            return result
+    
+    def _robust_segmentation(self, img_array, target_color, face_rect=None):
+        """
+        鲁棒分割方法 - 当GrabCut失败时使用
+        
+        结合多种方法：
+        1. 人脸区域保护
+        2. 颜色统计分析
+        3. 边缘检测
+        4. 形态学操作
+        
+        参数:
+            img_array: RGB图像数组
+            target_color: 目标背景色
+            face_rect: 人脸框
+            
+        返回:
+            处理后的图像
+        """
+        try:
+            height, width = img_array.shape[:2]
+            
+            img_bgr = cv2.cvtColor(img_array, cv2.COLOR_RGB2BGR)
+            gray = cv2.cvtColor(img_array, cv2.COLOR_RGB2GRAY)
+            img_hsv = cv2.cvtColor(img_array, cv2.COLOR_RGB2HSV)
+            
+            mask = np.zeros(gray.shape, np.uint8)
+            
+            if face_rect:
+                fx, fy, fw, fh = face_rect
+                
+                expand_x = int(fw * 0.8)
+                expand_y = int(fh * 3.5)
+                
+                roi_x1 = max(0, fx - expand_x)
+                roi_y1 = max(0, fy - int(fh * 1.5))
+                roi_x2 = min(width, fx + fw + expand_x)
+                roi_y2 = min(height, fy + fh + expand_y)
+                
+                mask[roi_y1:roi_y2, roi_x1:roi_x2] = 1
+                logger.info(f"鲁棒分割: 基于人脸创建初始掩码")
+            else:
+                center_x = width // 2
+                center_y = height // 2
+                roi_w = int(width * 0.6)
+                roi_h = int(height * 0.8)
+                
+                roi_x1 = max(0, center_x - roi_w // 2)
+                roi_y1 = max(0, center_y - roi_h // 2)
+                roi_x2 = min(width, roi_x1 + roi_w)
+                roi_y2 = min(height, roi_y1 + roi_h)
+                
+                mask[roi_y1:roi_y2, roi_x1:roi_x2] = 1
+                logger.info(f"鲁棒分割: 基于中心创建初始掩码")
+            
+            edges = cv2.Canny(gray, 30, 100)
+            
+            kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))
+            edges_dilated = cv2.dilate(edges, kernel, iterations=2)
+            
             contours, _ = cv2.findContours(
                 edges_dilated, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE
             )
             
-            # 创建初始掩码
-            mask = np.zeros(gray.shape, np.uint8)
-            
-            # 填充最大的轮廓（假设是人物）
             if contours:
-                # 按面积排序
                 contours = sorted(contours, key=cv2.contourArea, reverse=True)
-                # 填充前3个最大的轮廓
-                for i in range(min(3, len(contours))):
-                    cv2.drawContours(mask, contours, i, 255, -1)
+                
+                min_area = height * width * 0.01
+                
+                for contour in contours:
+                    area = cv2.contourArea(contour)
+                    if area > min_area:
+                        temp_mask = np.zeros(gray.shape, np.uint8)
+                        cv2.drawContours(temp_mask, [contour], 0, 1, -1)
+                        mask = cv2.bitwise_or(mask, temp_mask)
             
-            # 对掩码进行高斯模糊
-            mask_blurred = cv2.GaussianBlur(mask.astype(np.float32) / 255.0, (11, 11), 0)
-            mask_blurred = np.clip(mask_blurred, 0, 1)
+            mask = self._refine_mask_v2(mask, img_bgr, face_rect, is_foreground=True)
             
-            # 创建目标背景
+            alpha_mask = self._create_alpha_mask_v2(mask, img_bgr)
+            
             background = np.full(img_array.shape, target_color, dtype=np.uint8)
             
-            # 混合前景和背景
-            mask_3d = np.stack([mask_blurred] * 3, axis=-1)
-            result = (img_array * mask_3d + background * (1 - mask_3d)).astype(np.uint8)
+            mask_3d = np.stack([alpha_mask] * 3, axis=-1)
+            result = img_array.astype(np.float32) * mask_3d + \
+                     background.astype(np.float32) * (1 - mask_3d)
+            result = result.astype(np.uint8)
             
-            logger.info("简单颜色分割完成")
+            result = self._smooth_edge_v2(result, img_array, alpha_mask, target_color)
+            
+            logger.info("鲁棒分割完成")
             return result
             
         except Exception as e:
-            logger.error(f"简单分割失败: {str(e)}")
+            logger.error(f"鲁棒分割失败: {str(e)}")
             return img_array
     
     def save_image(self, image, output_path, format='JPEG', quality=95):
@@ -526,8 +1677,25 @@ class ImageProcessor:
             return False
     
     def pil_to_cv2(self, pil_image):
-        """将PIL Image转换为OpenCV格式"""
-        return cv2.cvtColor(np.array(pil_image), cv2.COLOR_RGB2BGR)
+        """将PIL Image转换为OpenCV格式（BGR）"""
+        try:
+            if pil_image.mode == 'RGBA':
+                rgb_image = pil_image.convert('RGB')
+                return cv2.cvtColor(np.array(rgb_image), cv2.COLOR_RGB2BGR)
+            elif pil_image.mode == 'RGB':
+                return cv2.cvtColor(np.array(pil_image), cv2.COLOR_RGB2BGR)
+            elif pil_image.mode == 'LA':
+                rgb_image = pil_image.convert('RGB')
+                return cv2.cvtColor(np.array(rgb_image), cv2.COLOR_RGB2BGR)
+            elif pil_image.mode == 'L':
+                return cv2.cvtColor(np.array(pil_image), cv2.COLOR_GRAY2BGR)
+            else:
+                rgb_image = pil_image.convert('RGB')
+                return cv2.cvtColor(np.array(rgb_image), cv2.COLOR_RGB2BGR)
+        except Exception as e:
+            logger.error(f"PIL转OpenCV失败: {str(e)}")
+            rgb_image = pil_image.convert('RGB')
+            return cv2.cvtColor(np.array(rgb_image), cv2.COLOR_RGB2BGR)
     
     def cv2_to_pil(self, cv2_image):
         """将OpenCV格式转换为PIL Image"""
@@ -596,10 +1764,34 @@ class IDPhotoApp:
         main_frame = ttk.Frame(self.root, padding="5")
         main_frame.pack(fill=tk.BOTH, expand=True)
         
-        # 左侧控制面板
-        left_frame = ttk.LabelFrame(main_frame, text="控制面板", padding="10", width=280)
-        left_frame.pack(side=tk.LEFT, fill=tk.Y, padx=(0, 5))
-        left_frame.pack_propagate(False)
+        # 左侧控制面板容器（带滚动条）
+        left_container = ttk.LabelFrame(main_frame, text="控制面板", padding="2")
+        left_container.pack(side=tk.LEFT, fill=tk.Y, padx=(0, 5))
+        
+        # 创建Canvas用于滚动
+        self.left_canvas = tk.Canvas(left_container, width=290, highlightthickness=0)
+        scrollbar = ttk.Scrollbar(left_container, orient="vertical", command=self.left_canvas.yview)
+        
+        # 内部框架（实际内容）
+        self.left_inner_frame = ttk.Frame(self.left_canvas, padding="8")
+        
+        # 配置滚动
+        self.left_inner_frame.bind(
+            "<Configure>",
+            lambda e: self.left_canvas.configure(scrollregion=self.left_canvas.bbox("all"))
+        )
+        
+        # 创建窗口项
+        self.left_canvas.create_window((0, 0), window=self.left_inner_frame, anchor="nw", width=280)
+        self.left_canvas.configure(yscrollcommand=scrollbar.set)
+        
+        # 打包组件
+        self.left_canvas.pack(side="left", fill="both", expand=True)
+        scrollbar.pack(side="right", fill="y")
+        
+        # 绑定鼠标滚轮
+        self.left_canvas.bind("<Enter>", self._bind_mousewheel)
+        self.left_canvas.bind("<Leave>", self._unbind_mousewheel)
         
         # 右侧图像显示区域
         right_frame = ttk.LabelFrame(main_frame, text="图像显示", padding="5")
@@ -608,7 +1800,7 @@ class IDPhotoApp:
         # ===== 左侧控制面板内容 =====
         
         # 1. 图像操作区
-        image_frame = ttk.LabelFrame(left_frame, text="图像操作", padding="5")
+        image_frame = ttk.LabelFrame(self.left_inner_frame, text="图像操作", padding="5")
         image_frame.pack(fill=tk.X, pady=5)
         
         ttk.Button(image_frame, text="打开图片", command=self._open_image).pack(fill=tk.X, pady=2)
@@ -619,7 +1811,7 @@ class IDPhotoApp:
         self.image_info_label.pack(fill=tk.X, pady=5)
         
         # 2. 尺寸设置区
-        size_frame = ttk.LabelFrame(left_frame, text="证件照尺寸设置", padding="5")
+        size_frame = ttk.LabelFrame(self.left_inner_frame, text="证件照尺寸设置", padding="5")
         size_frame.pack(fill=tk.X, pady=5)
         
         # 预设尺寸
@@ -653,7 +1845,7 @@ class IDPhotoApp:
         self.ratio_label.pack(anchor=tk.W, pady=2)
         
         # 3. 裁剪模式区
-        crop_frame = ttk.LabelFrame(left_frame, text="裁剪模式", padding="5")
+        crop_frame = ttk.LabelFrame(self.left_inner_frame, text="裁剪模式", padding="5")
         crop_frame.pack(fill=tk.X, pady=5)
         
         self.crop_mode_var = tk.StringVar(value="auto")
@@ -683,7 +1875,7 @@ class IDPhotoApp:
         self.manual_crop_hint.pack_forget()  # 初始隐藏
         
         # 4. 背景替换区
-        bg_frame = ttk.LabelFrame(left_frame, text="背景替换", padding="5")
+        bg_frame = ttk.LabelFrame(self.left_inner_frame, text="背景替换", padding="5")
         bg_frame.pack(fill=tk.X, pady=5)
         
         # 背景色选择
@@ -729,7 +1921,7 @@ class IDPhotoApp:
         ttk.Button(bg_frame, text="一键替换背景", command=self._replace_background).pack(fill=tk.X, pady=5)
         
         # 5. 输出设置区
-        output_frame = ttk.LabelFrame(left_frame, text="输出设置", padding="5")
+        output_frame = ttk.LabelFrame(self.left_inner_frame, text="输出设置", padding="5")
         output_frame.pack(fill=tk.X, pady=5)
         
         ttk.Label(output_frame, text="输出格式:").pack(anchor=tk.W)
@@ -767,7 +1959,7 @@ class IDPhotoApp:
         ttk.Button(output_frame, text="保存处理结果", command=self._save_image).pack(fill=tk.X, pady=5)
         
         # 6. 状态信息
-        status_frame = ttk.LabelFrame(left_frame, text="状态信息", padding="5")
+        status_frame = ttk.LabelFrame(self.left_inner_frame, text="状态信息", padding="5")
         status_frame.pack(fill=tk.X, pady=5)
         
         self.status_label = ttk.Label(
@@ -798,6 +1990,18 @@ class IDPhotoApp:
         # 其他事件
         self.root.bind("<Control-o>", lambda e: self._open_image())
         self.root.bind("<Control-s>", lambda e: self._save_image())
+    
+    def _bind_mousewheel(self, event):
+        """绑定鼠标滚轮事件"""
+        self.left_canvas.bind_all("<MouseWheel>", self._on_mousewheel)
+    
+    def _unbind_mousewheel(self, event):
+        """解绑鼠标滚轮事件"""
+        self.left_canvas.unbind_all("<MouseWheel>")
+    
+    def _on_mousewheel(self, event):
+        """鼠标滚轮滚动处理"""
+        self.left_canvas.yview_scroll(int(-1 * (event.delta / 120)), "units")
     
     def _update_color_preview(self):
         """更新颜色预览"""
@@ -1271,11 +2475,26 @@ class IDPhotoApp:
             # 确定使用的图像
             source_image = self.processed_image if self.processed_image else self.original_image
             
-            # 执行背景替换
+            # 检测人脸用于优化分割
+            # 如果是裁剪后的图像，需要重新检测人脸
+            face_rect_for_bg = None
+            
+            if self.processed_image:
+                # 对处理后的图像重新检测人脸
+                img_cv2 = self.processor.pil_to_cv2(source_image)
+                face_rect_for_bg = self.processor.face_detector.detect_face(img_cv2)
+                if face_rect_for_bg:
+                    logger.info(f"对处理后的图像检测到人脸: {face_rect_for_bg}")
+            else:
+                # 使用原图的人脸检测结果
+                face_rect_for_bg = self.face_rect
+            
+            # 执行背景替换（传递人脸信息）
             self.processed_image = self.processor.replace_background(
                 source_image,
                 target_color,
-                method='grabcut'
+                method='grabcut',
+                face_rect=face_rect_for_bg
             )
             
             # 更新显示
