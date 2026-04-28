@@ -71,3 +71,194 @@
 2026-04-28 10:20:35 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (67, 142, 219)
 2026-04-28 10:20:35 - IDPhotoTool - INFO - 背景替换完成！已替换为蓝色背景
 2026-04-28 10:20:35 - IDPhotoTool - INFO - 背景替换完成: 蓝色
+2026-04-28 10:25:06 - IDPhotoTool - INFO - 应用程序正常退出
+2026-04-28 10:30:28 - IDPhotoTool - INFO - 人脸检测器加载成功: D:\anaconda3\lib\site-packages\cv2\data\haarcascade_frontalface_default.xml
+2026-04-28 10:30:28 - IDPhotoTool - INFO - GUI界面初始化完成
+2026-04-28 10:30:28 - IDPhotoTool - INFO - 应用程序启动成功
+2026-04-28 10:31:36 - IDPhotoTool - INFO - 正在加载图像...
+2026-04-28 10:31:36 - IDPhotoTool - INFO - 成功加载图像: C:/Users/86178/Desktop/证件照.webp, 尺寸: (470, 705)
+2026-04-28 10:31:36 - IDPhotoTool - INFO - 正在检测人脸...
+2026-04-28 10:31:36 - IDPhotoTool - INFO - 检测到人脸: x=84, y=147, w=298, h=298
+2026-04-28 10:31:36 - IDPhotoTool - INFO - 检测到人脸: 位置(84,147)，大小(298×298)
+2026-04-28 10:31:36 - IDPhotoTool - INFO - 成功加载图像: 证件照.webp
+2026-04-28 10:31:36 - IDPhotoTool - INFO - 用户打开图像: C:/Users/86178/Desktop/证件照.webp
+2026-04-28 10:31:41 - IDPhotoTool - INFO - 正在执行裁剪...
+2026-04-28 10:31:41 - IDPhotoTool - INFO - 自动裁剪区域: left=0, upper=0, right=470, lower=658
+2026-04-28 10:31:41 - IDPhotoTool - INFO - 图像已调整大小至: (295, 413)
+2026-04-28 10:31:41 - IDPhotoTool - INFO - 图像裁剪完成，尺寸: (295, 413)
+2026-04-28 10:31:41 - IDPhotoTool - INFO - 裁剪完成！新尺寸: 295 × 413 像素
+2026-04-28 10:31:41 - IDPhotoTool - INFO - 裁剪完成: 目标尺寸 295×413
+2026-04-28 10:31:45 - IDPhotoTool - INFO - 正在执行裁剪...
+2026-04-28 10:31:45 - IDPhotoTool - WARNING - 未检测到人脸，将使用居中裁剪
+2026-04-28 10:31:45 - IDPhotoTool - INFO - 居中裁剪区域: left=0, upper=0, right=295, lower=413
+2026-04-28 10:31:45 - IDPhotoTool - INFO - 图像已调整大小至: (413, 579)
+2026-04-28 10:31:45 - IDPhotoTool - INFO - 图像裁剪完成，尺寸: (413, 579)
+2026-04-28 10:31:45 - IDPhotoTool - INFO - 裁剪完成！新尺寸: 413 × 579 像素
+2026-04-28 10:31:45 - IDPhotoTool - INFO - 裁剪完成: 目标尺寸 413×579
+2026-04-28 10:31:50 - IDPhotoTool - INFO - 正在替换背景为蓝色...
+2026-04-28 10:31:50 - IDPhotoTool - INFO - 检测到人脸: x=72, y=130, w=262, h=262
+2026-04-28 10:31:50 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (72, 130, 262, 262)
+2026-04-28 10:31:50 - IDPhotoTool - INFO - 使用人脸信息定义初始矩形: (0, 0, 413, 579)
+2026-04-28 10:31:50 - IDPhotoTool - ERROR - 改进的GrabCut分割失败: OpenCV(4.13.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\grabcut.cpp:386: error: (-215:Assertion failed) !bgdSamples.empty() && !fgdSamples.empty() in function 'initGMMs'
+，使用混合分割
+2026-04-28 10:31:50 - IDPhotoTool - INFO - 基于人脸信息创建初始前景区域
+2026-04-28 10:31:50 - IDPhotoTool - INFO - 混合分割完成
+2026-04-28 10:31:50 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (67, 142, 219)
+2026-04-28 10:31:50 - IDPhotoTool - INFO - 背景替换完成！已替换为蓝色背景
+2026-04-28 10:31:50 - IDPhotoTool - INFO - 背景替换完成: 蓝色
+2026-04-28 10:31:54 - IDPhotoTool - INFO - 正在替换背景为蓝色...
+2026-04-28 10:31:54 - IDPhotoTool - INFO - 检测到人脸: x=72, y=130, w=262, h=262
+2026-04-28 10:31:54 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (72, 130, 262, 262)
+2026-04-28 10:31:54 - IDPhotoTool - INFO - 使用人脸信息定义初始矩形: (0, 0, 413, 579)
+2026-04-28 10:31:54 - IDPhotoTool - ERROR - 改进的GrabCut分割失败: OpenCV(4.13.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\grabcut.cpp:386: error: (-215:Assertion failed) !bgdSamples.empty() && !fgdSamples.empty() in function 'initGMMs'
+，使用混合分割
+2026-04-28 10:31:54 - IDPhotoTool - INFO - 基于人脸信息创建初始前景区域
+2026-04-28 10:31:54 - IDPhotoTool - INFO - 混合分割完成
+2026-04-28 10:31:54 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (67, 142, 219)
+2026-04-28 10:31:54 - IDPhotoTool - INFO - 背景替换完成！已替换为蓝色背景
+2026-04-28 10:31:54 - IDPhotoTool - INFO - 背景替换完成: 蓝色
+2026-04-28 10:32:00 - IDPhotoTool - INFO - 正在替换背景为蓝色...
+2026-04-28 10:32:00 - IDPhotoTool - INFO - 检测到人脸: x=72, y=130, w=262, h=262
+2026-04-28 10:32:00 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (72, 130, 262, 262)
+2026-04-28 10:32:00 - IDPhotoTool - INFO - 使用人脸信息定义初始矩形: (0, 0, 413, 579)
+2026-04-28 10:32:00 - IDPhotoTool - ERROR - 改进的GrabCut分割失败: OpenCV(4.13.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\grabcut.cpp:386: error: (-215:Assertion failed) !bgdSamples.empty() && !fgdSamples.empty() in function 'initGMMs'
+，使用混合分割
+2026-04-28 10:32:00 - IDPhotoTool - INFO - 基于人脸信息创建初始前景区域
+2026-04-28 10:32:00 - IDPhotoTool - INFO - 混合分割完成
+2026-04-28 10:32:00 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (67, 142, 219)
+2026-04-28 10:32:00 - IDPhotoTool - INFO - 背景替换完成！已替换为蓝色背景
+2026-04-28 10:32:00 - IDPhotoTool - INFO - 背景替换完成: 蓝色
+2026-04-28 10:32:01 - IDPhotoTool - INFO - 正在替换背景为白色...
+2026-04-28 10:32:01 - IDPhotoTool - INFO - 检测到人脸: x=72, y=130, w=262, h=262
+2026-04-28 10:32:01 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (72, 130, 262, 262)
+2026-04-28 10:32:01 - IDPhotoTool - INFO - 使用人脸信息定义初始矩形: (0, 0, 413, 579)
+2026-04-28 10:32:01 - IDPhotoTool - ERROR - 改进的GrabCut分割失败: OpenCV(4.13.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\grabcut.cpp:386: error: (-215:Assertion failed) !bgdSamples.empty() && !fgdSamples.empty() in function 'initGMMs'
+，使用混合分割
+2026-04-28 10:32:01 - IDPhotoTool - INFO - 基于人脸信息创建初始前景区域
+2026-04-28 10:32:02 - IDPhotoTool - INFO - 混合分割完成
+2026-04-28 10:32:02 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (255, 255, 255)
+2026-04-28 10:32:02 - IDPhotoTool - INFO - 背景替换完成！已替换为白色背景
+2026-04-28 10:32:02 - IDPhotoTool - INFO - 背景替换完成: 白色
+2026-04-28 10:32:02 - IDPhotoTool - INFO - 正在替换背景为白色...
+2026-04-28 10:32:02 - IDPhotoTool - INFO - 检测到人脸: x=72, y=130, w=262, h=262
+2026-04-28 10:32:02 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (72, 130, 262, 262)
+2026-04-28 10:32:02 - IDPhotoTool - INFO - 使用人脸信息定义初始矩形: (0, 0, 413, 579)
+2026-04-28 10:32:02 - IDPhotoTool - ERROR - 改进的GrabCut分割失败: OpenCV(4.13.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\grabcut.cpp:386: error: (-215:Assertion failed) !bgdSamples.empty() && !fgdSamples.empty() in function 'initGMMs'
+，使用混合分割
+2026-04-28 10:32:02 - IDPhotoTool - INFO - 基于人脸信息创建初始前景区域
+2026-04-28 10:32:02 - IDPhotoTool - INFO - 混合分割完成
+2026-04-28 10:32:02 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (255, 255, 255)
+2026-04-28 10:32:02 - IDPhotoTool - INFO - 背景替换完成！已替换为白色背景
+2026-04-28 10:32:02 - IDPhotoTool - INFO - 背景替换完成: 白色
+2026-04-28 10:32:02 - IDPhotoTool - INFO - 正在替换背景为白色...
+2026-04-28 10:32:02 - IDPhotoTool - INFO - 检测到人脸: x=72, y=130, w=262, h=262
+2026-04-28 10:32:02 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (72, 130, 262, 262)
+2026-04-28 10:32:02 - IDPhotoTool - INFO - 使用人脸信息定义初始矩形: (0, 0, 413, 579)
+2026-04-28 10:32:02 - IDPhotoTool - ERROR - 改进的GrabCut分割失败: OpenCV(4.13.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\grabcut.cpp:386: error: (-215:Assertion failed) !bgdSamples.empty() && !fgdSamples.empty() in function 'initGMMs'
+，使用混合分割
+2026-04-28 10:32:02 - IDPhotoTool - INFO - 基于人脸信息创建初始前景区域
+2026-04-28 10:32:02 - IDPhotoTool - INFO - 混合分割完成
+2026-04-28 10:32:02 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (255, 255, 255)
+2026-04-28 10:32:02 - IDPhotoTool - INFO - 背景替换完成！已替换为白色背景
+2026-04-28 10:32:02 - IDPhotoTool - INFO - 背景替换完成: 白色
+2026-04-28 10:32:04 - IDPhotoTool - INFO - 正在替换背景为蓝色...
+2026-04-28 10:32:04 - IDPhotoTool - INFO - 检测到人脸: x=72, y=130, w=262, h=262
+2026-04-28 10:32:04 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (72, 130, 262, 262)
+2026-04-28 10:32:04 - IDPhotoTool - INFO - 使用人脸信息定义初始矩形: (0, 0, 413, 579)
+2026-04-28 10:32:04 - IDPhotoTool - ERROR - 改进的GrabCut分割失败: OpenCV(4.13.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\grabcut.cpp:386: error: (-215:Assertion failed) !bgdSamples.empty() && !fgdSamples.empty() in function 'initGMMs'
+，使用混合分割
+2026-04-28 10:32:04 - IDPhotoTool - INFO - 基于人脸信息创建初始前景区域
+2026-04-28 10:32:04 - IDPhotoTool - INFO - 混合分割完成
+2026-04-28 10:32:04 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (67, 142, 219)
+2026-04-28 10:32:04 - IDPhotoTool - INFO - 背景替换完成！已替换为蓝色背景
+2026-04-28 10:32:04 - IDPhotoTool - INFO - 背景替换完成: 蓝色
+2026-04-28 10:32:04 - IDPhotoTool - INFO - 正在替换背景为蓝色...
+2026-04-28 10:32:04 - IDPhotoTool - INFO - 检测到人脸: x=72, y=130, w=262, h=262
+2026-04-28 10:32:04 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (72, 130, 262, 262)
+2026-04-28 10:32:04 - IDPhotoTool - INFO - 使用人脸信息定义初始矩形: (0, 0, 413, 579)
+2026-04-28 10:32:04 - IDPhotoTool - ERROR - 改进的GrabCut分割失败: OpenCV(4.13.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\grabcut.cpp:386: error: (-215:Assertion failed) !bgdSamples.empty() && !fgdSamples.empty() in function 'initGMMs'
+，使用混合分割
+2026-04-28 10:32:04 - IDPhotoTool - INFO - 基于人脸信息创建初始前景区域
+2026-04-28 10:32:04 - IDPhotoTool - INFO - 混合分割完成
+2026-04-28 10:32:04 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (67, 142, 219)
+2026-04-28 10:32:04 - IDPhotoTool - INFO - 背景替换完成！已替换为蓝色背景
+2026-04-28 10:32:04 - IDPhotoTool - INFO - 背景替换完成: 蓝色
+2026-04-28 10:32:05 - IDPhotoTool - INFO - 已切换到手动裁剪模式，请在图像上拖动鼠标框选区域
+2026-04-28 10:32:09 - IDPhotoTool - INFO - 已切换到AI自动裁剪模式，将自动检测人脸并居中
+2026-04-28 10:32:11 - IDPhotoTool - INFO - 正在替换背景为蓝色...
+2026-04-28 10:32:11 - IDPhotoTool - INFO - 检测到人脸: x=72, y=130, w=262, h=262
+2026-04-28 10:32:11 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (72, 130, 262, 262)
+2026-04-28 10:32:11 - IDPhotoTool - INFO - 使用人脸信息定义初始矩形: (0, 0, 413, 579)
+2026-04-28 10:32:11 - IDPhotoTool - ERROR - 改进的GrabCut分割失败: OpenCV(4.13.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\grabcut.cpp:386: error: (-215:Assertion failed) !bgdSamples.empty() && !fgdSamples.empty() in function 'initGMMs'
+，使用混合分割
+2026-04-28 10:32:11 - IDPhotoTool - INFO - 基于人脸信息创建初始前景区域
+2026-04-28 10:32:11 - IDPhotoTool - INFO - 混合分割完成
+2026-04-28 10:32:11 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (67, 142, 219)
+2026-04-28 10:32:11 - IDPhotoTool - INFO - 背景替换完成！已替换为蓝色背景
+2026-04-28 10:32:11 - IDPhotoTool - INFO - 背景替换完成: 蓝色
+2026-04-28 10:32:11 - IDPhotoTool - INFO - 正在替换背景为蓝色...
+2026-04-28 10:32:11 - IDPhotoTool - INFO - 检测到人脸: x=72, y=130, w=262, h=262
+2026-04-28 10:32:11 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (72, 130, 262, 262)
+2026-04-28 10:32:11 - IDPhotoTool - INFO - 使用人脸信息定义初始矩形: (0, 0, 413, 579)
+2026-04-28 10:32:11 - IDPhotoTool - ERROR - 改进的GrabCut分割失败: OpenCV(4.13.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\grabcut.cpp:386: error: (-215:Assertion failed) !bgdSamples.empty() && !fgdSamples.empty() in function 'initGMMs'
+，使用混合分割
+2026-04-28 10:32:11 - IDPhotoTool - INFO - 基于人脸信息创建初始前景区域
+2026-04-28 10:32:11 - IDPhotoTool - INFO - 混合分割完成
+2026-04-28 10:32:11 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (67, 142, 219)
+2026-04-28 10:32:11 - IDPhotoTool - INFO - 背景替换完成！已替换为蓝色背景
+2026-04-28 10:32:11 - IDPhotoTool - INFO - 背景替换完成: 蓝色
+2026-04-28 10:32:11 - IDPhotoTool - INFO - 正在替换背景为蓝色...
+2026-04-28 10:32:11 - IDPhotoTool - INFO - 检测到人脸: x=72, y=130, w=262, h=262
+2026-04-28 10:32:11 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (72, 130, 262, 262)
+2026-04-28 10:32:11 - IDPhotoTool - INFO - 使用人脸信息定义初始矩形: (0, 0, 413, 579)
+2026-04-28 10:32:11 - IDPhotoTool - ERROR - 改进的GrabCut分割失败: OpenCV(4.13.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\grabcut.cpp:386: error: (-215:Assertion failed) !bgdSamples.empty() && !fgdSamples.empty() in function 'initGMMs'
+，使用混合分割
+2026-04-28 10:32:11 - IDPhotoTool - INFO - 基于人脸信息创建初始前景区域
+2026-04-28 10:32:12 - IDPhotoTool - INFO - 混合分割完成
+2026-04-28 10:32:12 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (67, 142, 219)
+2026-04-28 10:32:12 - IDPhotoTool - INFO - 背景替换完成！已替换为蓝色背景
+2026-04-28 10:32:12 - IDPhotoTool - INFO - 背景替换完成: 蓝色
+2026-04-28 10:32:12 - IDPhotoTool - INFO - 正在替换背景为蓝色...
+2026-04-28 10:32:12 - IDPhotoTool - INFO - 检测到人脸: x=72, y=130, w=262, h=262
+2026-04-28 10:32:12 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (72, 130, 262, 262)
+2026-04-28 10:32:12 - IDPhotoTool - INFO - 使用人脸信息定义初始矩形: (0, 0, 413, 579)
+2026-04-28 10:32:12 - IDPhotoTool - ERROR - 改进的GrabCut分割失败: OpenCV(4.13.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\grabcut.cpp:386: error: (-215:Assertion failed) !bgdSamples.empty() && !fgdSamples.empty() in function 'initGMMs'
+，使用混合分割
+2026-04-28 10:32:12 - IDPhotoTool - INFO - 基于人脸信息创建初始前景区域
+2026-04-28 10:32:12 - IDPhotoTool - INFO - 混合分割完成
+2026-04-28 10:32:12 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (67, 142, 219)
+2026-04-28 10:32:12 - IDPhotoTool - INFO - 背景替换完成！已替换为蓝色背景
+2026-04-28 10:32:12 - IDPhotoTool - INFO - 背景替换完成: 蓝色
+2026-04-28 10:32:14 - IDPhotoTool - INFO - 正在替换背景为蓝色...
+2026-04-28 10:32:14 - IDPhotoTool - INFO - 检测到人脸: x=72, y=130, w=262, h=262
+2026-04-28 10:32:14 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (72, 130, 262, 262)
+2026-04-28 10:32:14 - IDPhotoTool - INFO - 使用人脸信息定义初始矩形: (0, 0, 413, 579)
+2026-04-28 10:32:14 - IDPhotoTool - ERROR - 改进的GrabCut分割失败: OpenCV(4.13.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\grabcut.cpp:386: error: (-215:Assertion failed) !bgdSamples.empty() && !fgdSamples.empty() in function 'initGMMs'
+，使用混合分割
+2026-04-28 10:32:14 - IDPhotoTool - INFO - 基于人脸信息创建初始前景区域
+2026-04-28 10:32:14 - IDPhotoTool - INFO - 混合分割完成
+2026-04-28 10:32:14 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (67, 142, 219)
+2026-04-28 10:32:15 - IDPhotoTool - INFO - 背景替换完成！已替换为蓝色背景
+2026-04-28 10:32:15 - IDPhotoTool - INFO - 背景替换完成: 蓝色
+2026-04-28 10:32:15 - IDPhotoTool - INFO - 正在替换背景为蓝色...
+2026-04-28 10:32:15 - IDPhotoTool - INFO - 检测到人脸: x=72, y=130, w=262, h=262
+2026-04-28 10:32:15 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (72, 130, 262, 262)
+2026-04-28 10:32:15 - IDPhotoTool - INFO - 使用人脸信息定义初始矩形: (0, 0, 413, 579)
+2026-04-28 10:32:15 - IDPhotoTool - ERROR - 改进的GrabCut分割失败: OpenCV(4.13.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\grabcut.cpp:386: error: (-215:Assertion failed) !bgdSamples.empty() && !fgdSamples.empty() in function 'initGMMs'
+，使用混合分割
+2026-04-28 10:32:15 - IDPhotoTool - INFO - 基于人脸信息创建初始前景区域
+2026-04-28 10:32:15 - IDPhotoTool - INFO - 混合分割完成
+2026-04-28 10:32:15 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (67, 142, 219)
+2026-04-28 10:32:15 - IDPhotoTool - INFO - 背景替换完成！已替换为蓝色背景
+2026-04-28 10:32:15 - IDPhotoTool - INFO - 背景替换完成: 蓝色
+2026-04-28 10:32:15 - IDPhotoTool - INFO - 正在替换背景为蓝色...
+2026-04-28 10:32:15 - IDPhotoTool - INFO - 检测到人脸: x=72, y=130, w=262, h=262
+2026-04-28 10:32:15 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (72, 130, 262, 262)
+2026-04-28 10:32:15 - IDPhotoTool - INFO - 使用人脸信息定义初始矩形: (0, 0, 413, 579)
+2026-04-28 10:32:15 - IDPhotoTool - ERROR - 改进的GrabCut分割失败: OpenCV(4.13.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\grabcut.cpp:386: error: (-215:Assertion failed) !bgdSamples.empty() && !fgdSamples.empty() in function 'initGMMs'
+，使用混合分割
+2026-04-28 10:32:15 - IDPhotoTool - INFO - 基于人脸信息创建初始前景区域
+2026-04-28 10:32:15 - IDPhotoTool - INFO - 混合分割完成
+2026-04-28 10:32:15 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (67, 142, 219)
+2026-04-28 10:32:15 - IDPhotoTool - INFO - 背景替换完成！已替换为蓝色背景
+2026-04-28 10:32:15 - IDPhotoTool - INFO - 背景替换完成: 蓝色
