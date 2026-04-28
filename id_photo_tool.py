@@ -22,15 +22,6 @@ from PIL import Image, ImageTk, ImageDraw
 import logging
 from datetime import datetime
 
-# 尝试导入rembg用于AI人像抠图
-try:
-    from rembg import remove
-    REMBG_AVAILABLE = True
-    logger.info("rembg库加载成功，将使用AI人像抠图")
-except ImportError:
-    REMBG_AVAILABLE = False
-    logger.warning("rembg库未安装，将使用传统分割方法。建议安装: pip install rembg")
-
 # =============================================================================
 # 配置与常量定义
 # =============================================================================
@@ -100,6 +91,18 @@ def setup_logging():
     return logger
 
 logger = setup_logging()
+
+# =============================================================================
+# 尝试导入rembg用于AI人像抠图
+# =============================================================================
+
+try:
+    from rembg import remove
+    REMBG_AVAILABLE = True
+    logger.info("rembg库加载成功，将使用AI人像抠图")
+except ImportError:
+    REMBG_AVAILABLE = False
+    logger.warning("rembg库未安装，将使用传统分割方法。建议安装: pip install rembg")
 
 # =============================================================================
 # 人脸检测类

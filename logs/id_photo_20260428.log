@@ -1340,3 +1340,328 @@
 2026-04-28 11:00:07 - IDPhotoTool - INFO - 背景替换完成！已替换为蓝色背景
 2026-04-28 11:00:07 - IDPhotoTool - INFO - 背景替换完成: 蓝色
 2026-04-28 11:00:27 - IDPhotoTool - INFO - 应用程序正常退出
+2026-04-28 11:33:41 - IDPhotoTool - INFO - rembg库加载成功，将使用AI人像抠图
+2026-04-28 11:33:41 - IDPhotoTool - INFO - 人脸检测器加载成功: D:\anaconda3\lib\site-packages\cv2\data\haarcascade_frontalface_default.xml
+2026-04-28 11:33:42 - IDPhotoTool - INFO - GUI界面初始化完成
+2026-04-28 11:33:42 - IDPhotoTool - INFO - 应用程序启动成功
+2026-04-28 11:33:51 - IDPhotoTool - INFO - 正在加载图像...
+2026-04-28 11:33:51 - IDPhotoTool - INFO - 成功加载图像: C:/Users/86178/Desktop/证件照.webp, 尺寸: (470, 705), 模式: RGB
+2026-04-28 11:33:51 - IDPhotoTool - INFO - 正在检测人脸...
+2026-04-28 11:33:51 - IDPhotoTool - INFO - 检测到人脸: x=84, y=147, w=298, h=298
+2026-04-28 11:33:51 - IDPhotoTool - INFO - 检测到人脸: 位置(84,147)，大小(298×298)
+2026-04-28 11:33:51 - IDPhotoTool - INFO - 成功加载图像: 证件照.webp
+2026-04-28 11:33:51 - IDPhotoTool - INFO - 用户打开图像: C:/Users/86178/Desktop/证件照.webp
+2026-04-28 11:33:54 - IDPhotoTool - INFO - 正在执行裁剪...
+2026-04-28 11:33:54 - IDPhotoTool - INFO - 自动裁剪区域: left=0, upper=0, right=470, lower=658
+2026-04-28 11:33:54 - IDPhotoTool - INFO - 图像已调整大小至: (295, 413)
+2026-04-28 11:33:54 - IDPhotoTool - INFO - 图像裁剪完成，尺寸: (295, 413)
+2026-04-28 11:33:54 - IDPhotoTool - INFO - 裁剪完成！新尺寸: 295 × 413 像素
+2026-04-28 11:33:54 - IDPhotoTool - INFO - 裁剪完成: 目标尺寸 295×413
+2026-04-28 11:33:56 - IDPhotoTool - INFO - 正在替换背景为蓝色...
+2026-04-28 11:33:56 - IDPhotoTool - INFO - 检测到人脸: x=53, y=93, w=186, h=186
+2026-04-28 11:33:56 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (53, 93, 186, 186)
+2026-04-28 11:33:56 - IDPhotoTool - INFO - 使用rembg AI人像抠图...
+2026-04-28 11:33:56 - IDPhotoTool - INFO - 调用rembg进行人像分割，图像模式: RGB
+2026-04-28 11:33:56 - IDPhotoTool - ERROR - rembg人像分割失败: HTTPSConnectionPool(host='github.com', port=443): Max retries exceeded with url: /danielgatis/rembg/releases/download/v0.0.0/u2net.onnx (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1129)')))
+2026-04-28 11:33:56 - IDPhotoTool - WARNING - rembg处理失败，尝试使用现有alpha通道或传统分割方法
+2026-04-28 11:33:57 - IDPhotoTool - INFO - 边缘颜色统计: 均值=[201  75  87], 标准差均值=75.4
+2026-04-28 11:33:57 - IDPhotoTool - INFO - 边缘颜色不均匀，无法通过颜色阈值检测背景
+2026-04-28 11:33:57 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 11:33:57 - IDPhotoTool - INFO - 颜色阈值分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 11:33:57 - IDPhotoTool - INFO - 颜色阈值分割效果不佳，尝试GrabCut
+2026-04-28 11:33:57 - IDPhotoTool - INFO - GrabCut使用人脸定义初始矩形: (0, 0, 295, 413)
+2026-04-28 11:33:57 - IDPhotoTool - ERROR - 改进的GrabCut失败: OpenCV(4.13.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\grabcut.cpp:386: error: (-215:Assertion failed) !bgdSamples.empty() && !fgdSamples.empty() in function 'initGMMs'
+
+2026-04-28 11:33:57 - IDPhotoTool - INFO - GrabCut分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 11:33:57 - IDPhotoTool - WARNING - 所有分割方法效果不佳，使用保守的中心区域分割
+2026-04-28 11:33:57 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 11:33:57 - IDPhotoTool - INFO - 智能分割完成
+2026-04-28 11:33:57 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (67, 142, 219)
+2026-04-28 11:33:57 - IDPhotoTool - INFO - 背景替换完成！已替换为蓝色背景
+2026-04-28 11:33:57 - IDPhotoTool - INFO - 背景替换完成: 蓝色
+2026-04-28 11:33:59 - IDPhotoTool - INFO - 正在替换背景为蓝色...
+2026-04-28 11:33:59 - IDPhotoTool - INFO - 检测到人脸: x=53, y=93, w=186, h=186
+2026-04-28 11:33:59 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (53, 93, 186, 186)
+2026-04-28 11:33:59 - IDPhotoTool - INFO - 使用rembg AI人像抠图...
+2026-04-28 11:33:59 - IDPhotoTool - INFO - 调用rembg进行人像分割，图像模式: RGB
+2026-04-28 11:33:59 - IDPhotoTool - ERROR - rembg人像分割失败: HTTPSConnectionPool(host='github.com', port=443): Max retries exceeded with url: /danielgatis/rembg/releases/download/v0.0.0/u2net.onnx (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1129)')))
+2026-04-28 11:33:59 - IDPhotoTool - WARNING - rembg处理失败，尝试使用现有alpha通道或传统分割方法
+2026-04-28 11:33:59 - IDPhotoTool - INFO - 边缘颜色统计: 均值=[201  75  87], 标准差均值=75.4
+2026-04-28 11:33:59 - IDPhotoTool - INFO - 边缘颜色不均匀，无法通过颜色阈值检测背景
+2026-04-28 11:33:59 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 11:33:59 - IDPhotoTool - INFO - 颜色阈值分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 11:33:59 - IDPhotoTool - INFO - 颜色阈值分割效果不佳，尝试GrabCut
+2026-04-28 11:33:59 - IDPhotoTool - INFO - GrabCut使用人脸定义初始矩形: (0, 0, 295, 413)
+2026-04-28 11:33:59 - IDPhotoTool - ERROR - 改进的GrabCut失败: OpenCV(4.13.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\grabcut.cpp:386: error: (-215:Assertion failed) !bgdSamples.empty() && !fgdSamples.empty() in function 'initGMMs'
+
+2026-04-28 11:33:59 - IDPhotoTool - INFO - GrabCut分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 11:33:59 - IDPhotoTool - WARNING - 所有分割方法效果不佳，使用保守的中心区域分割
+2026-04-28 11:33:59 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 11:33:59 - IDPhotoTool - INFO - 智能分割完成
+2026-04-28 11:33:59 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (67, 142, 219)
+2026-04-28 11:33:59 - IDPhotoTool - INFO - 背景替换完成！已替换为蓝色背景
+2026-04-28 11:33:59 - IDPhotoTool - INFO - 背景替换完成: 蓝色
+2026-04-28 11:33:59 - IDPhotoTool - INFO - 正在替换背景为蓝色...
+2026-04-28 11:33:59 - IDPhotoTool - INFO - 检测到人脸: x=53, y=93, w=186, h=186
+2026-04-28 11:33:59 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (53, 93, 186, 186)
+2026-04-28 11:33:59 - IDPhotoTool - INFO - 使用rembg AI人像抠图...
+2026-04-28 11:33:59 - IDPhotoTool - INFO - 调用rembg进行人像分割，图像模式: RGB
+2026-04-28 11:33:59 - IDPhotoTool - ERROR - rembg人像分割失败: HTTPSConnectionPool(host='github.com', port=443): Max retries exceeded with url: /danielgatis/rembg/releases/download/v0.0.0/u2net.onnx (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1129)')))
+2026-04-28 11:33:59 - IDPhotoTool - WARNING - rembg处理失败，尝试使用现有alpha通道或传统分割方法
+2026-04-28 11:33:59 - IDPhotoTool - INFO - 边缘颜色统计: 均值=[201  75  87], 标准差均值=75.4
+2026-04-28 11:33:59 - IDPhotoTool - INFO - 边缘颜色不均匀，无法通过颜色阈值检测背景
+2026-04-28 11:33:59 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 11:33:59 - IDPhotoTool - INFO - 颜色阈值分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 11:33:59 - IDPhotoTool - INFO - 颜色阈值分割效果不佳，尝试GrabCut
+2026-04-28 11:33:59 - IDPhotoTool - INFO - GrabCut使用人脸定义初始矩形: (0, 0, 295, 413)
+2026-04-28 11:33:59 - IDPhotoTool - ERROR - 改进的GrabCut失败: OpenCV(4.13.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\grabcut.cpp:386: error: (-215:Assertion failed) !bgdSamples.empty() && !fgdSamples.empty() in function 'initGMMs'
+
+2026-04-28 11:33:59 - IDPhotoTool - INFO - GrabCut分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 11:33:59 - IDPhotoTool - WARNING - 所有分割方法效果不佳，使用保守的中心区域分割
+2026-04-28 11:33:59 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 11:33:59 - IDPhotoTool - INFO - 智能分割完成
+2026-04-28 11:33:59 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (67, 142, 219)
+2026-04-28 11:33:59 - IDPhotoTool - INFO - 背景替换完成！已替换为蓝色背景
+2026-04-28 11:33:59 - IDPhotoTool - INFO - 背景替换完成: 蓝色
+2026-04-28 11:34:00 - IDPhotoTool - INFO - 正在替换背景为白色...
+2026-04-28 11:34:00 - IDPhotoTool - INFO - 检测到人脸: x=53, y=93, w=186, h=186
+2026-04-28 11:34:00 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (53, 93, 186, 186)
+2026-04-28 11:34:00 - IDPhotoTool - INFO - 使用rembg AI人像抠图...
+2026-04-28 11:34:00 - IDPhotoTool - INFO - 调用rembg进行人像分割，图像模式: RGB
+2026-04-28 11:34:00 - IDPhotoTool - ERROR - rembg人像分割失败: HTTPSConnectionPool(host='github.com', port=443): Max retries exceeded with url: /danielgatis/rembg/releases/download/v0.0.0/u2net.onnx (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1129)')))
+2026-04-28 11:34:00 - IDPhotoTool - WARNING - rembg处理失败，尝试使用现有alpha通道或传统分割方法
+2026-04-28 11:34:00 - IDPhotoTool - INFO - 边缘颜色统计: 均值=[201  75  87], 标准差均值=75.4
+2026-04-28 11:34:00 - IDPhotoTool - INFO - 边缘颜色不均匀，无法通过颜色阈值检测背景
+2026-04-28 11:34:00 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 11:34:00 - IDPhotoTool - INFO - 颜色阈值分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 11:34:00 - IDPhotoTool - INFO - 颜色阈值分割效果不佳，尝试GrabCut
+2026-04-28 11:34:00 - IDPhotoTool - INFO - GrabCut使用人脸定义初始矩形: (0, 0, 295, 413)
+2026-04-28 11:34:00 - IDPhotoTool - ERROR - 改进的GrabCut失败: OpenCV(4.13.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\grabcut.cpp:386: error: (-215:Assertion failed) !bgdSamples.empty() && !fgdSamples.empty() in function 'initGMMs'
+
+2026-04-28 11:34:00 - IDPhotoTool - INFO - GrabCut分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 11:34:00 - IDPhotoTool - WARNING - 所有分割方法效果不佳，使用保守的中心区域分割
+2026-04-28 11:34:00 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 11:34:00 - IDPhotoTool - INFO - 智能分割完成
+2026-04-28 11:34:00 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (255, 255, 255)
+2026-04-28 11:34:00 - IDPhotoTool - INFO - 背景替换完成！已替换为白色背景
+2026-04-28 11:34:00 - IDPhotoTool - INFO - 背景替换完成: 白色
+2026-04-28 11:34:01 - IDPhotoTool - INFO - 正在替换背景为白色...
+2026-04-28 11:34:01 - IDPhotoTool - INFO - 检测到人脸: x=53, y=93, w=186, h=186
+2026-04-28 11:34:01 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (53, 93, 186, 186)
+2026-04-28 11:34:01 - IDPhotoTool - INFO - 使用rembg AI人像抠图...
+2026-04-28 11:34:01 - IDPhotoTool - INFO - 调用rembg进行人像分割，图像模式: RGB
+2026-04-28 11:34:01 - IDPhotoTool - ERROR - rembg人像分割失败: HTTPSConnectionPool(host='github.com', port=443): Max retries exceeded with url: /danielgatis/rembg/releases/download/v0.0.0/u2net.onnx (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1129)')))
+2026-04-28 11:34:01 - IDPhotoTool - WARNING - rembg处理失败，尝试使用现有alpha通道或传统分割方法
+2026-04-28 11:34:01 - IDPhotoTool - INFO - 边缘颜色统计: 均值=[201  75  87], 标准差均值=75.4
+2026-04-28 11:34:01 - IDPhotoTool - INFO - 边缘颜色不均匀，无法通过颜色阈值检测背景
+2026-04-28 11:34:01 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 11:34:01 - IDPhotoTool - INFO - 颜色阈值分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 11:34:01 - IDPhotoTool - INFO - 颜色阈值分割效果不佳，尝试GrabCut
+2026-04-28 11:34:01 - IDPhotoTool - INFO - GrabCut使用人脸定义初始矩形: (0, 0, 295, 413)
+2026-04-28 11:34:01 - IDPhotoTool - ERROR - 改进的GrabCut失败: OpenCV(4.13.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\grabcut.cpp:386: error: (-215:Assertion failed) !bgdSamples.empty() && !fgdSamples.empty() in function 'initGMMs'
+
+2026-04-28 11:34:01 - IDPhotoTool - INFO - GrabCut分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 11:34:01 - IDPhotoTool - WARNING - 所有分割方法效果不佳，使用保守的中心区域分割
+2026-04-28 11:34:01 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 11:34:01 - IDPhotoTool - INFO - 智能分割完成
+2026-04-28 11:34:01 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (255, 255, 255)
+2026-04-28 11:34:01 - IDPhotoTool - INFO - 背景替换完成！已替换为白色背景
+2026-04-28 11:34:01 - IDPhotoTool - INFO - 背景替换完成: 白色
+2026-04-28 11:34:01 - IDPhotoTool - INFO - 正在替换背景为白色...
+2026-04-28 11:34:01 - IDPhotoTool - INFO - 检测到人脸: x=53, y=93, w=186, h=186
+2026-04-28 11:34:01 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (53, 93, 186, 186)
+2026-04-28 11:34:01 - IDPhotoTool - INFO - 使用rembg AI人像抠图...
+2026-04-28 11:34:01 - IDPhotoTool - INFO - 调用rembg进行人像分割，图像模式: RGB
+2026-04-28 11:34:01 - IDPhotoTool - ERROR - rembg人像分割失败: HTTPSConnectionPool(host='github.com', port=443): Max retries exceeded with url: /danielgatis/rembg/releases/download/v0.0.0/u2net.onnx (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1129)')))
+2026-04-28 11:34:01 - IDPhotoTool - WARNING - rembg处理失败，尝试使用现有alpha通道或传统分割方法
+2026-04-28 11:34:01 - IDPhotoTool - INFO - 边缘颜色统计: 均值=[201  75  87], 标准差均值=75.4
+2026-04-28 11:34:01 - IDPhotoTool - INFO - 边缘颜色不均匀，无法通过颜色阈值检测背景
+2026-04-28 11:34:01 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 11:34:01 - IDPhotoTool - INFO - 颜色阈值分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 11:34:01 - IDPhotoTool - INFO - 颜色阈值分割效果不佳，尝试GrabCut
+2026-04-28 11:34:01 - IDPhotoTool - INFO - GrabCut使用人脸定义初始矩形: (0, 0, 295, 413)
+2026-04-28 11:34:01 - IDPhotoTool - ERROR - 改进的GrabCut失败: OpenCV(4.13.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\grabcut.cpp:386: error: (-215:Assertion failed) !bgdSamples.empty() && !fgdSamples.empty() in function 'initGMMs'
+
+2026-04-28 11:34:01 - IDPhotoTool - INFO - GrabCut分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 11:34:01 - IDPhotoTool - WARNING - 所有分割方法效果不佳，使用保守的中心区域分割
+2026-04-28 11:34:01 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 11:34:01 - IDPhotoTool - INFO - 智能分割完成
+2026-04-28 11:34:01 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (255, 255, 255)
+2026-04-28 11:34:01 - IDPhotoTool - INFO - 背景替换完成！已替换为白色背景
+2026-04-28 11:34:01 - IDPhotoTool - INFO - 背景替换完成: 白色
+2026-04-28 11:34:01 - IDPhotoTool - INFO - 正在替换背景为白色...
+2026-04-28 11:34:01 - IDPhotoTool - INFO - 检测到人脸: x=53, y=93, w=186, h=186
+2026-04-28 11:34:01 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (53, 93, 186, 186)
+2026-04-28 11:34:01 - IDPhotoTool - INFO - 使用rembg AI人像抠图...
+2026-04-28 11:34:01 - IDPhotoTool - INFO - 调用rembg进行人像分割，图像模式: RGB
+2026-04-28 11:34:01 - IDPhotoTool - ERROR - rembg人像分割失败: HTTPSConnectionPool(host='github.com', port=443): Max retries exceeded with url: /danielgatis/rembg/releases/download/v0.0.0/u2net.onnx (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1129)')))
+2026-04-28 11:34:01 - IDPhotoTool - WARNING - rembg处理失败，尝试使用现有alpha通道或传统分割方法
+2026-04-28 11:34:01 - IDPhotoTool - INFO - 边缘颜色统计: 均值=[201  75  87], 标准差均值=75.4
+2026-04-28 11:34:01 - IDPhotoTool - INFO - 边缘颜色不均匀，无法通过颜色阈值检测背景
+2026-04-28 11:34:01 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 11:34:01 - IDPhotoTool - INFO - 颜色阈值分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 11:34:01 - IDPhotoTool - INFO - 颜色阈值分割效果不佳，尝试GrabCut
+2026-04-28 11:34:01 - IDPhotoTool - INFO - GrabCut使用人脸定义初始矩形: (0, 0, 295, 413)
+2026-04-28 11:34:01 - IDPhotoTool - ERROR - 改进的GrabCut失败: OpenCV(4.13.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\grabcut.cpp:386: error: (-215:Assertion failed) !bgdSamples.empty() && !fgdSamples.empty() in function 'initGMMs'
+
+2026-04-28 11:34:01 - IDPhotoTool - INFO - GrabCut分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 11:34:01 - IDPhotoTool - WARNING - 所有分割方法效果不佳，使用保守的中心区域分割
+2026-04-28 11:34:01 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 11:34:01 - IDPhotoTool - INFO - 智能分割完成
+2026-04-28 11:34:01 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (255, 255, 255)
+2026-04-28 11:34:01 - IDPhotoTool - INFO - 背景替换完成！已替换为白色背景
+2026-04-28 11:34:01 - IDPhotoTool - INFO - 背景替换完成: 白色
+2026-04-28 11:34:02 - IDPhotoTool - INFO - 正在替换背景为白色...
+2026-04-28 11:34:02 - IDPhotoTool - INFO - 检测到人脸: x=53, y=93, w=186, h=186
+2026-04-28 11:34:02 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (53, 93, 186, 186)
+2026-04-28 11:34:02 - IDPhotoTool - INFO - 使用rembg AI人像抠图...
+2026-04-28 11:34:02 - IDPhotoTool - INFO - 调用rembg进行人像分割，图像模式: RGB
+2026-04-28 11:34:02 - IDPhotoTool - ERROR - rembg人像分割失败: HTTPSConnectionPool(host='github.com', port=443): Max retries exceeded with url: /danielgatis/rembg/releases/download/v0.0.0/u2net.onnx (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1129)')))
+2026-04-28 11:34:02 - IDPhotoTool - WARNING - rembg处理失败，尝试使用现有alpha通道或传统分割方法
+2026-04-28 11:34:02 - IDPhotoTool - INFO - 边缘颜色统计: 均值=[201  75  87], 标准差均值=75.4
+2026-04-28 11:34:02 - IDPhotoTool - INFO - 边缘颜色不均匀，无法通过颜色阈值检测背景
+2026-04-28 11:34:02 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 11:34:02 - IDPhotoTool - INFO - 颜色阈值分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 11:34:02 - IDPhotoTool - INFO - 颜色阈值分割效果不佳，尝试GrabCut
+2026-04-28 11:34:02 - IDPhotoTool - INFO - GrabCut使用人脸定义初始矩形: (0, 0, 295, 413)
+2026-04-28 11:34:02 - IDPhotoTool - ERROR - 改进的GrabCut失败: OpenCV(4.13.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\grabcut.cpp:386: error: (-215:Assertion failed) !bgdSamples.empty() && !fgdSamples.empty() in function 'initGMMs'
+
+2026-04-28 11:34:02 - IDPhotoTool - INFO - GrabCut分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 11:34:02 - IDPhotoTool - WARNING - 所有分割方法效果不佳，使用保守的中心区域分割
+2026-04-28 11:34:02 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 11:34:02 - IDPhotoTool - INFO - 智能分割完成
+2026-04-28 11:34:02 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (255, 255, 255)
+2026-04-28 11:34:02 - IDPhotoTool - INFO - 背景替换完成！已替换为白色背景
+2026-04-28 11:34:02 - IDPhotoTool - INFO - 背景替换完成: 白色
+2026-04-28 11:34:02 - IDPhotoTool - INFO - 正在替换背景为白色...
+2026-04-28 11:34:02 - IDPhotoTool - INFO - 检测到人脸: x=53, y=93, w=186, h=186
+2026-04-28 11:34:02 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (53, 93, 186, 186)
+2026-04-28 11:34:02 - IDPhotoTool - INFO - 使用rembg AI人像抠图...
+2026-04-28 11:34:02 - IDPhotoTool - INFO - 调用rembg进行人像分割，图像模式: RGB
+2026-04-28 11:34:02 - IDPhotoTool - ERROR - rembg人像分割失败: HTTPSConnectionPool(host='github.com', port=443): Max retries exceeded with url: /danielgatis/rembg/releases/download/v0.0.0/u2net.onnx (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1129)')))
+2026-04-28 11:34:02 - IDPhotoTool - WARNING - rembg处理失败，尝试使用现有alpha通道或传统分割方法
+2026-04-28 11:34:02 - IDPhotoTool - INFO - 边缘颜色统计: 均值=[201  75  87], 标准差均值=75.4
+2026-04-28 11:34:02 - IDPhotoTool - INFO - 边缘颜色不均匀，无法通过颜色阈值检测背景
+2026-04-28 11:34:02 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 11:34:02 - IDPhotoTool - INFO - 颜色阈值分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 11:34:02 - IDPhotoTool - INFO - 颜色阈值分割效果不佳，尝试GrabCut
+2026-04-28 11:34:02 - IDPhotoTool - INFO - GrabCut使用人脸定义初始矩形: (0, 0, 295, 413)
+2026-04-28 11:34:02 - IDPhotoTool - ERROR - 改进的GrabCut失败: OpenCV(4.13.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\grabcut.cpp:386: error: (-215:Assertion failed) !bgdSamples.empty() && !fgdSamples.empty() in function 'initGMMs'
+
+2026-04-28 11:34:02 - IDPhotoTool - INFO - GrabCut分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 11:34:02 - IDPhotoTool - WARNING - 所有分割方法效果不佳，使用保守的中心区域分割
+2026-04-28 11:34:02 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 11:34:02 - IDPhotoTool - INFO - 智能分割完成
+2026-04-28 11:34:02 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (255, 255, 255)
+2026-04-28 11:34:02 - IDPhotoTool - INFO - 背景替换完成！已替换为白色背景
+2026-04-28 11:34:02 - IDPhotoTool - INFO - 背景替换完成: 白色
+2026-04-28 11:34:08 - IDPhotoTool - INFO - 正在执行裁剪...
+2026-04-28 11:34:08 - IDPhotoTool - WARNING - 未检测到人脸，将使用居中裁剪
+2026-04-28 11:34:08 - IDPhotoTool - INFO - 居中裁剪区域: left=0, upper=-15, right=295, lower=427
+2026-04-28 11:34:08 - IDPhotoTool - INFO - 图像已调整大小至: (1200, 1800)
+2026-04-28 11:34:08 - IDPhotoTool - INFO - 图像裁剪完成，尺寸: (1200, 1800)
+2026-04-28 11:34:08 - IDPhotoTool - INFO - 裁剪完成！新尺寸: 1200 × 1800 像素
+2026-04-28 11:34:08 - IDPhotoTool - INFO - 裁剪完成: 目标尺寸 1200×1800
+2026-04-28 11:34:09 - IDPhotoTool - INFO - 正在执行裁剪...
+2026-04-28 11:34:09 - IDPhotoTool - WARNING - 未检测到人脸，将使用居中裁剪
+2026-04-28 11:34:09 - IDPhotoTool - INFO - 居中裁剪区域: left=0, upper=0, right=1200, lower=1800
+2026-04-28 11:34:09 - IDPhotoTool - INFO - 图像已调整大小至: (1200, 1800)
+2026-04-28 11:34:09 - IDPhotoTool - INFO - 图像裁剪完成，尺寸: (1200, 1800)
+2026-04-28 11:34:09 - IDPhotoTool - INFO - 裁剪完成！新尺寸: 1200 × 1800 像素
+2026-04-28 11:34:09 - IDPhotoTool - INFO - 裁剪完成: 目标尺寸 1200×1800
+2026-04-28 11:34:11 - IDPhotoTool - INFO - 正在替换背景为蓝色...
+2026-04-28 11:34:11 - IDPhotoTool - INFO - 检测到人脸: x=215, y=439, w=757, h=757
+2026-04-28 11:34:11 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (215, 439, 757, 757)
+2026-04-28 11:34:11 - IDPhotoTool - INFO - 使用rembg AI人像抠图...
+2026-04-28 11:34:11 - IDPhotoTool - INFO - 调用rembg进行人像分割，图像模式: RGB
+2026-04-28 11:34:11 - IDPhotoTool - ERROR - rembg人像分割失败: HTTPSConnectionPool(host='github.com', port=443): Max retries exceeded with url: /danielgatis/rembg/releases/download/v0.0.0/u2net.onnx (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1129)')))
+2026-04-28 11:34:11 - IDPhotoTool - WARNING - rembg处理失败，尝试使用现有alpha通道或传统分割方法
+2026-04-28 11:34:11 - IDPhotoTool - INFO - 边缘颜色统计: 均值=[112  29  36], 标准差均值=78.5
+2026-04-28 11:34:11 - IDPhotoTool - INFO - 边缘颜色不均匀，无法通过颜色阈值检测背景
+2026-04-28 11:34:11 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 11:34:11 - IDPhotoTool - INFO - 颜色阈值分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 11:34:11 - IDPhotoTool - INFO - 颜色阈值分割效果不佳，尝试GrabCut
+2026-04-28 11:34:11 - IDPhotoTool - INFO - GrabCut使用人脸定义初始矩形: (0, 60, 1200, 1740)
+2026-04-28 11:34:18 - IDPhotoTool - INFO - GrabCut结果: 确定前景=0, 可能前景=2026800, 背景=133200
+2026-04-28 11:34:18 - IDPhotoTool - INFO - GrabCut分割结果: 前景比例=77.32%, 背景比例=22.68%
+2026-04-28 11:34:18 - IDPhotoTool - INFO - 智能分割完成
+2026-04-28 11:34:18 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (67, 142, 219)
+2026-04-28 11:34:18 - IDPhotoTool - INFO - 背景替换完成！已替换为蓝色背景
+2026-04-28 11:34:18 - IDPhotoTool - INFO - 背景替换完成: 蓝色
+2026-04-28 11:34:18 - IDPhotoTool - INFO - 正在替换背景为蓝色...
+2026-04-28 11:34:18 - IDPhotoTool - INFO - 检测到人脸: x=213, y=437, w=762, h=762
+2026-04-28 11:34:18 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (213, 437, 762, 762)
+2026-04-28 11:34:18 - IDPhotoTool - INFO - 使用rembg AI人像抠图...
+2026-04-28 11:34:18 - IDPhotoTool - INFO - 调用rembg进行人像分割，图像模式: RGB
+2026-04-28 11:34:18 - IDPhotoTool - ERROR - rembg人像分割失败: HTTPSConnectionPool(host='github.com', port=443): Max retries exceeded with url: /danielgatis/rembg/releases/download/v0.0.0/u2net.onnx (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1129)')))
+2026-04-28 11:34:18 - IDPhotoTool - WARNING - rembg处理失败，尝试使用现有alpha通道或传统分割方法
+2026-04-28 11:34:18 - IDPhotoTool - INFO - 边缘颜色统计: 均值=[107  85 123], 标准差均值=59.6
+2026-04-28 11:34:18 - IDPhotoTool - INFO - 边缘颜色不均匀，无法通过颜色阈值检测背景
+2026-04-28 11:34:18 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 11:34:18 - IDPhotoTool - INFO - 颜色阈值分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 11:34:18 - IDPhotoTool - INFO - 颜色阈值分割效果不佳，尝试GrabCut
+2026-04-28 11:34:18 - IDPhotoTool - INFO - GrabCut使用人脸定义初始矩形: (0, 56, 1200, 1744)
+2026-04-28 11:34:25 - IDPhotoTool - INFO - GrabCut结果: 确定前景=0, 可能前景=2092800, 背景=67200
+2026-04-28 11:34:25 - IDPhotoTool - INFO - GrabCut分割结果: 前景比例=77.51%, 背景比例=22.49%
+2026-04-28 11:34:25 - IDPhotoTool - INFO - 智能分割完成
+2026-04-28 11:34:25 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (67, 142, 219)
+2026-04-28 11:34:25 - IDPhotoTool - INFO - 背景替换完成！已替换为蓝色背景
+2026-04-28 11:34:25 - IDPhotoTool - INFO - 背景替换完成: 蓝色
+2026-04-28 11:34:25 - IDPhotoTool - INFO - 正在替换背景为蓝色...
+2026-04-28 11:34:25 - IDPhotoTool - INFO - 检测到人脸: x=214, y=439, w=757, h=757
+2026-04-28 11:34:25 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (214, 439, 757, 757)
+2026-04-28 11:34:25 - IDPhotoTool - INFO - 使用rembg AI人像抠图...
+2026-04-28 11:34:25 - IDPhotoTool - INFO - 调用rembg进行人像分割，图像模式: RGB
+2026-04-28 11:34:25 - IDPhotoTool - ERROR - rembg人像分割失败: HTTPSConnectionPool(host='github.com', port=443): Max retries exceeded with url: /danielgatis/rembg/releases/download/v0.0.0/u2net.onnx (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1129)')))
+2026-04-28 11:34:25 - IDPhotoTool - WARNING - rembg处理失败，尝试使用现有alpha通道或传统分割方法
+2026-04-28 11:34:25 - IDPhotoTool - INFO - 边缘颜色统计: 均值=[ 93 103 153], 标准差均值=40.2
+2026-04-28 11:34:25 - IDPhotoTool - INFO - 边缘颜色不均匀，无法通过颜色阈值检测背景
+2026-04-28 11:34:25 - IDPhotoTool - INFO - 保守分割: 使用人脸区域定义前景
+2026-04-28 11:34:25 - IDPhotoTool - INFO - 颜色阈值分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 11:34:25 - IDPhotoTool - INFO - 颜色阈值分割效果不佳，尝试GrabCut
+2026-04-28 11:34:25 - IDPhotoTool - INFO - GrabCut使用人脸定义初始矩形: (0, 60, 1200, 1740)
+2026-04-28 11:34:32 - IDPhotoTool - INFO - GrabCut结果: 确定前景=0, 可能前景=2088000, 背景=72000
+2026-04-28 11:34:32 - IDPhotoTool - INFO - GrabCut分割结果: 前景比例=77.32%, 背景比例=22.68%
+2026-04-28 11:34:33 - IDPhotoTool - INFO - 智能分割完成
+2026-04-28 11:34:33 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (67, 142, 219)
+2026-04-28 11:34:33 - IDPhotoTool - INFO - 背景替换完成！已替换为蓝色背景
+2026-04-28 11:34:33 - IDPhotoTool - INFO - 背景替换完成: 蓝色
+2026-04-28 11:34:33 - IDPhotoTool - INFO - 正在替换背景为蓝色...
+2026-04-28 11:34:33 - IDPhotoTool - INFO - 检测到人脸: x=214, y=439, w=760, h=760
+2026-04-28 11:34:33 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (214, 439, 760, 760)
+2026-04-28 11:34:33 - IDPhotoTool - INFO - 使用rembg AI人像抠图...
+2026-04-28 11:34:33 - IDPhotoTool - INFO - 调用rembg进行人像分割，图像模式: RGB
+2026-04-28 11:34:33 - IDPhotoTool - ERROR - rembg人像分割失败: HTTPSConnectionPool(host='github.com', port=443): Max retries exceeded with url: /danielgatis/rembg/releases/download/v0.0.0/u2net.onnx (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1129)')))
+2026-04-28 11:34:33 - IDPhotoTool - WARNING - rembg处理失败，尝试使用现有alpha通道或传统分割方法
+2026-04-28 11:34:33 - IDPhotoTool - INFO - 边缘颜色统计: 均值=[ 84 116 174], 标准差均值=26.8
+2026-04-28 11:34:33 - IDPhotoTool - INFO - 边缘颜色相对均匀，使用颜色阈值检测背景
+2026-04-28 11:34:33 - IDPhotoTool - INFO - 保护人脸区域: (0,0)-(1200,1800)
+2026-04-28 11:34:33 - IDPhotoTool - INFO - 颜色阈值分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 11:34:33 - IDPhotoTool - INFO - 颜色阈值分割效果不佳，尝试GrabCut
+2026-04-28 11:34:33 - IDPhotoTool - INFO - GrabCut使用人脸定义初始矩形: (0, 59, 1200, 1741)
+2026-04-28 11:34:41 - IDPhotoTool - INFO - GrabCut结果: 确定前景=0, 可能前景=2089200, 背景=70800
+2026-04-28 11:34:41 - IDPhotoTool - INFO - GrabCut分割结果: 前景比例=77.38%, 背景比例=22.62%
+2026-04-28 11:34:42 - IDPhotoTool - INFO - 智能分割完成
+2026-04-28 11:34:42 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (67, 142, 219)
+2026-04-28 11:34:42 - IDPhotoTool - INFO - 背景替换完成！已替换为蓝色背景
+2026-04-28 11:34:42 - IDPhotoTool - INFO - 背景替换完成: 蓝色
+2026-04-28 11:34:46 - IDPhotoTool - INFO - 正在替换背景为蓝色...
+2026-04-28 11:34:47 - IDPhotoTool - INFO - 检测到人脸: x=213, y=438, w=763, h=763
+2026-04-28 11:34:47 - IDPhotoTool - INFO - 对处理后的图像检测到人脸: (213, 438, 763, 763)
+2026-04-28 11:34:47 - IDPhotoTool - INFO - 使用rembg AI人像抠图...
+2026-04-28 11:34:47 - IDPhotoTool - INFO - 调用rembg进行人像分割，图像模式: RGB
+2026-04-28 11:34:47 - IDPhotoTool - ERROR - rembg人像分割失败: HTTPSConnectionPool(host='github.com', port=443): Max retries exceeded with url: /danielgatis/rembg/releases/download/v0.0.0/u2net.onnx (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1129)')))
+2026-04-28 11:34:47 - IDPhotoTool - WARNING - rembg处理失败，尝试使用现有alpha通道或传统分割方法
+2026-04-28 11:34:47 - IDPhotoTool - INFO - 边缘颜色统计: 均值=[ 77 124 189], 标准差均值=17.5
+2026-04-28 11:34:47 - IDPhotoTool - INFO - 边缘颜色相对均匀，使用颜色阈值检测背景
+2026-04-28 11:34:47 - IDPhotoTool - INFO - 保护人脸区域: (0,0)-(1200,1800)
+2026-04-28 11:34:47 - IDPhotoTool - INFO - 颜色阈值分割结果: 前景比例=100.00%, 背景比例=0.00%
+2026-04-28 11:34:47 - IDPhotoTool - INFO - 颜色阈值分割效果不佳，尝试GrabCut
+2026-04-28 11:34:47 - IDPhotoTool - INFO - GrabCut使用人脸定义初始矩形: (0, 56, 1200, 1744)
+2026-04-28 11:34:54 - IDPhotoTool - INFO - GrabCut结果: 确定前景=0, 可能前景=2091600, 背景=68400
+2026-04-28 11:34:54 - IDPhotoTool - INFO - GrabCut分割结果: 前景比例=77.47%, 背景比例=22.53%
+2026-04-28 11:34:55 - IDPhotoTool - INFO - 智能分割完成
+2026-04-28 11:34:55 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (67, 142, 219)
+2026-04-28 11:34:55 - IDPhotoTool - INFO - 背景替换完成！已替换为蓝色背景
+2026-04-28 11:34:55 - IDPhotoTool - INFO - 背景替换完成: 蓝色
+2026-04-28 11:37:09 - IDPhotoTool - INFO - 应用程序正常退出
