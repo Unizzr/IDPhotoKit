@@ -1,0 +1,11 @@
+# 证件照裁剪换底工具依赖
+# 安装命令: pip install -r requirements.txt
+
+# 图像处理基础库
+Pillow>=10.0.0
+
+# OpenCV - 用于人脸检测
+opencv-python>=4.8.0
+
+# 数值计算库
+numpy>=1.24.0

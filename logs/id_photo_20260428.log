@@ -1,0 +1,73 @@
+2026-04-28 10:16:26 - IDPhotoTool - INFO - 创建输出目录: C:\Users\86178\Desktop\IDPhotoKit\output
+2026-04-28 10:16:27 - IDPhotoTool - INFO - 人脸检测器加载成功: D:\anaconda3\lib\site-packages\cv2\data\haarcascade_frontalface_default.xml
+2026-04-28 10:16:27 - IDPhotoTool - INFO - GUI界面初始化完成
+2026-04-28 10:16:27 - IDPhotoTool - INFO - 应用程序启动成功
+2026-04-28 10:17:36 - IDPhotoTool - INFO - 正在加载图像...
+2026-04-28 10:17:36 - IDPhotoTool - INFO - 成功加载图像: C:/Users/86178/Desktop/img/1.jpg, 尺寸: (1024, 574)
+2026-04-28 10:17:36 - IDPhotoTool - INFO - 正在检测人脸...
+2026-04-28 10:17:36 - IDPhotoTool - INFO - 检测到人脸: x=324, y=118, w=128, h=128
+2026-04-28 10:17:36 - IDPhotoTool - INFO - 检测到人脸: 位置(324,118)，大小(128×128)
+2026-04-28 10:17:36 - IDPhotoTool - INFO - 成功加载图像: 1.jpg
+2026-04-28 10:17:36 - IDPhotoTool - INFO - 用户打开图像: C:/Users/86178/Desktop/img/1.jpg
+2026-04-28 10:17:42 - IDPhotoTool - INFO - 正在执行裁剪...
+2026-04-28 10:17:42 - IDPhotoTool - INFO - 自动裁剪区域: left=274, upper=38, right=502, lower=357
+2026-04-28 10:17:42 - IDPhotoTool - INFO - 图像已调整大小至: (413, 579)
+2026-04-28 10:17:42 - IDPhotoTool - INFO - 图像裁剪完成，尺寸: (413, 579)
+2026-04-28 10:17:42 - IDPhotoTool - INFO - 裁剪完成！新尺寸: 413 × 579 像素
+2026-04-28 10:17:42 - IDPhotoTool - INFO - 裁剪完成: 目标尺寸 413×579
+2026-04-28 10:17:45 - IDPhotoTool - INFO - 正在替换背景为红色...
+2026-04-28 10:17:46 - IDPhotoTool - INFO - GrabCut分割完成
+2026-04-28 10:17:46 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (255, 0, 0)
+2026-04-28 10:17:46 - IDPhotoTool - INFO - 背景替换完成！已替换为红色背景
+2026-04-28 10:17:46 - IDPhotoTool - INFO - 背景替换完成: 红色
+2026-04-28 10:17:49 - IDPhotoTool - INFO - 正在替换背景为白色...
+2026-04-28 10:17:50 - IDPhotoTool - INFO - GrabCut分割完成
+2026-04-28 10:17:50 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (255, 255, 255)
+2026-04-28 10:17:50 - IDPhotoTool - INFO - 背景替换完成！已替换为白色背景
+2026-04-28 10:17:50 - IDPhotoTool - INFO - 背景替换完成: 白色
+2026-04-28 10:18:13 - IDPhotoTool - INFO - 正在加载图像...
+2026-04-28 10:18:13 - IDPhotoTool - INFO - 成功加载图像: D:/zzr/证件照等/image_compress_1.jpg, 尺寸: (374, 476)
+2026-04-28 10:18:13 - IDPhotoTool - INFO - 正在检测人脸...
+2026-04-28 10:18:13 - IDPhotoTool - INFO - 检测到人脸: x=110, y=116, w=153, h=153
+2026-04-28 10:18:13 - IDPhotoTool - INFO - 检测到人脸: 位置(110,116)，大小(153×153)
+2026-04-28 10:18:13 - IDPhotoTool - INFO - 成功加载图像: image_compress_1.jpg
+2026-04-28 10:18:13 - IDPhotoTool - INFO - 用户打开图像: D:/zzr/证件照等/image_compress_1.jpg
+2026-04-28 10:18:15 - IDPhotoTool - INFO - 正在执行裁剪...
+2026-04-28 10:18:15 - IDPhotoTool - INFO - 自动裁剪区域: left=50, upper=20, right=322, lower=401
+2026-04-28 10:18:15 - IDPhotoTool - INFO - 图像已调整大小至: (413, 579)
+2026-04-28 10:18:15 - IDPhotoTool - INFO - 图像裁剪完成，尺寸: (413, 579)
+2026-04-28 10:18:16 - IDPhotoTool - INFO - 裁剪完成！新尺寸: 413 × 579 像素
+2026-04-28 10:18:16 - IDPhotoTool - INFO - 裁剪完成: 目标尺寸 413×579
+2026-04-28 10:18:19 - IDPhotoTool - INFO - 正在替换背景为红色...
+2026-04-28 10:18:19 - IDPhotoTool - INFO - GrabCut分割完成
+2026-04-28 10:18:19 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (255, 0, 0)
+2026-04-28 10:18:19 - IDPhotoTool - INFO - 背景替换完成！已替换为红色背景
+2026-04-28 10:18:19 - IDPhotoTool - INFO - 背景替换完成: 红色
+2026-04-28 10:18:22 - IDPhotoTool - INFO - 正在替换背景为蓝色...
+2026-04-28 10:18:22 - IDPhotoTool - INFO - GrabCut分割完成
+2026-04-28 10:18:22 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (67, 142, 219)
+2026-04-28 10:18:22 - IDPhotoTool - INFO - 背景替换完成！已替换为蓝色背景
+2026-04-28 10:18:22 - IDPhotoTool - INFO - 背景替换完成: 蓝色
+2026-04-28 10:19:54 - IDPhotoTool - INFO - 正在加载图像...
+2026-04-28 10:19:54 - IDPhotoTool - INFO - 成功加载图像: C:/Users/86178/Desktop/证件照.webp, 尺寸: (470, 705)
+2026-04-28 10:19:54 - IDPhotoTool - INFO - 正在检测人脸...
+2026-04-28 10:19:54 - IDPhotoTool - INFO - 检测到人脸: x=84, y=147, w=298, h=298
+2026-04-28 10:19:54 - IDPhotoTool - INFO - 检测到人脸: 位置(84,147)，大小(298×298)
+2026-04-28 10:19:54 - IDPhotoTool - INFO - 成功加载图像: 证件照.webp
+2026-04-28 10:19:54 - IDPhotoTool - INFO - 用户打开图像: C:/Users/86178/Desktop/证件照.webp
+2026-04-28 10:20:25 - IDPhotoTool - INFO - 正在执行裁剪...
+2026-04-28 10:20:25 - IDPhotoTool - INFO - 自动裁剪区域: left=0, upper=0, right=470, lower=658
+2026-04-28 10:20:25 - IDPhotoTool - INFO - 图像已调整大小至: (295, 413)
+2026-04-28 10:20:25 - IDPhotoTool - INFO - 图像裁剪完成，尺寸: (295, 413)
+2026-04-28 10:20:25 - IDPhotoTool - INFO - 裁剪完成！新尺寸: 295 × 413 像素
+2026-04-28 10:20:25 - IDPhotoTool - INFO - 裁剪完成: 目标尺寸 295×413
+2026-04-28 10:20:32 - IDPhotoTool - INFO - 正在替换背景为白色...
+2026-04-28 10:20:32 - IDPhotoTool - INFO - GrabCut分割完成
+2026-04-28 10:20:32 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (255, 255, 255)
+2026-04-28 10:20:32 - IDPhotoTool - INFO - 背景替换完成！已替换为白色背景
+2026-04-28 10:20:32 - IDPhotoTool - INFO - 背景替换完成: 白色
+2026-04-28 10:20:34 - IDPhotoTool - INFO - 正在替换背景为蓝色...
+2026-04-28 10:20:35 - IDPhotoTool - INFO - GrabCut分割完成
+2026-04-28 10:20:35 - IDPhotoTool - INFO - 背景替换完成，目标颜色: (67, 142, 219)
+2026-04-28 10:20:35 - IDPhotoTool - INFO - 背景替换完成！已替换为蓝色背景
+2026-04-28 10:20:35 - IDPhotoTool - INFO - 背景替换完成: 蓝色
